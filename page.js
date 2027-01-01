@@ -1,3 +1,14 @@
+const email = document.querySelector('.contact .email');
+document.addEventListener('click', event => {
+  if (email.open && !email.contains(event.target)) email.open = false;
+});
+email.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && email.open) {
+    email.open = false;
+    email.querySelector('summary').focus();
+  }
+});
+
 const filters = document.querySelector('#filters');
 const buttons = [...filters.querySelectorAll('[data-filter]')];
 const list = document.querySelector('#projects');

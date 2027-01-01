@@ -27,8 +27,8 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 button { font: inherit; cursor: pointer; }
-a, .note button { color: #1772d0; text-decoration: none; }
-a:hover, .note button:hover { color: #f09228; }
+a, .note button, .email summary { color: #1772d0; text-decoration: none; }
+a:hover, .note button:hover, .email summary:hover { color: #f09228; }
 :focus-visible { outline: 2px solid #1772d0; outline-offset: 3px; }
 h1, h2, h3 { margin: 0; }
 h1, h2 { font-weight: 400; }
@@ -51,17 +51,40 @@ img { display: block; max-width: 100%; height: auto; }
   object-fit: cover;
   border-radius: 50%;
 }
-.contact, .contact > div {
+.contact {
+  position: relative;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   column-gap: 12px;
-}
-.contact {
   line-height: 25px;
   margin: 18px auto;
 }
-.contact span { color: #999; }
+.contact > span { color: #999; }
+.email summary { display: block; cursor: pointer; }
+.email summary::-webkit-details-marker { display: none; }
+.email-options {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(300px, 100%);
+  padding: 4px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 10%);
+}
+.email-options a {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  padding: 5px 9px;
+}
+.email-options span { color: #555; }
+.email-options a:hover { background: #f5f7fa; }
 .section-head { padding: 20px; }
 .categories {
   display: flex;
@@ -158,10 +181,6 @@ footer { margin: 42px 20px 32px; text-align: right; font-size: 13px; }
   .company { width: 100%; }
   .dates { font-size: 14px; }
   footer { margin-top: 24px; text-align: center; }
-}
-@media (max-width: 480px) {
-  .contact { flex-direction: column; }
-  .contact > span { display: none; }
 }
 @media (max-width: 360px) {
   .section-head, .profile, .entry { padding-inline: 14px; }
