@@ -51,11 +51,13 @@ img { display: block; max-width: 100%; height: auto; }
   object-fit: cover;
   border-radius: 50%;
 }
-.contact {
+.contact, .contact > div {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   column-gap: 12px;
+}
+.contact {
   line-height: 25px;
   margin: 18px auto;
 }
@@ -135,7 +137,7 @@ footer { margin: 42px 20px 32px; text-align: right; font-size: 13px; }
   .profile { display: flex; flex-direction: column-reverse; gap: 16px; padding-bottom: 4px; }
   .portrait { width: min(38vw, 158px); }
   h1 { padding: 0; font-size: 30px; line-height: 1.15; }
-  .contact { column-gap: 6px; margin: 12px auto 0; line-height: 36px; }
+  .contact { margin: 12px auto 0; line-height: 36px; }
   .section-head { padding-block: 16px; }
   .categories { max-width: 360px; margin: 12px auto 0; }
   .categories button { padding: 8px 8px; }
@@ -157,9 +159,12 @@ footer { margin: 42px 20px 32px; text-align: right; font-size: 13px; }
   .dates { font-size: 14px; }
   footer { margin-top: 24px; text-align: center; }
 }
+@media (max-width: 480px) {
+  .contact { flex-direction: column; }
+  .contact > span { display: none; }
+}
 @media (max-width: 360px) {
   .section-head, .profile, .entry { padding-inline: 14px; }
-  .contact { font-size: 14px; column-gap: 3px; }
   .categories button { font-size: 12px; padding-inline: 5px; }
   #projects .illustrated { column-gap: 12px; }
 }
