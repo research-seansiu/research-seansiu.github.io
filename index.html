@@ -1,98 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Your Name]</title>
-<meta name="description" content="[Your Name], [position] at [institution]. Research in [field].">
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #fff;
-    --text: #1c1c1c;
-    --muted: #666;
-    --link: #1a5490;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #161616; --text: #e4e4e4; --muted: #999; --link: #8ab8e6; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 72px 24px;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, "Songti SC", "Noto Serif SC", serif;
-  }
-  a { color: var(--link); text-decoration: none; }
-  a:hover, a:focus-visible { text-decoration: underline; }
-  p { margin: 0 0 12px; }
-  h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.25; }
-  h2 { margin: 48px 0 16px; font-size: 20px; font-weight: 600; }
-  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 28px; }
-  header img { width: 120px; height: 120px; object-fit: cover; border-radius: 4px; flex: none; }
-  .muted { color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; }
-  .pub { margin-bottom: 22px; }
-  .pub p { margin: 0; }
-  .title { font-weight: 600; }
-  .row { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 10px; }
-  .row .muted { flex: none; font-variant-numeric: tabular-nums; }
-  @media (max-width: 520px) {
-    body { padding: 40px 20px; }
-    header { flex-direction: column-reverse; gap: 20px; }
-    header img { width: 96px; height: 96px; }
-    .row { flex-direction: column; gap: 0; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zijun Xiao 肖子骏 | Computer Graphics</title>
+  <meta name="description" content="Zijun Xiao studies real-time rendering, 3D Gaussian splatting, and physical simulation at Georgia Tech. Explore research projects, code, and an academic CV.">
+  <meta name="author" content="Zijun Xiao">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://research-seansiu.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="knot.js" defer></script>
+  <script src="page.js" defer></script>
 </head>
-<body>
-
-<header>
-  <div>
-    <h1>[Your Name]</h1>
-    <p class="muted">[Position], [Institution]</p>
-    <p class="links">
-      <a href="mailto:you@example.com">Email</a>
-      <a href="#">CV</a>
-      <a href="#">Google Scholar</a>
-      <a href="#">GitHub</a>
-    </p>
-  </div>
-  <!-- Replace photo.svg with your own photo, e.g. photo.jpg -->
-  <img src="photo.svg" alt="Portrait of [Your Name]">
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast">
+  <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="33" height="33"> <span>Graphics &amp; Simulation</span></a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a><a href="#background">Background</a>
+    <a class="cv" href="Zijun-Xiao-Academic-CV.pdf" aria-label="Open academic CV, PDF"><span><span class="wide">Academic </span>CV</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+  </nav>
 </header>
-
-<main>
-  <p>I am a [position] at <a href="#">[Institution]</a>, working with <a href="#">[Advisor]</a>. My research is in [field], with a focus on [specific problem].</p>
-  <p>[One or two sentences on what you want to solve and why it matters.]</p>
-
-  <h2>Publications</h2>
-
-  <!-- One block per paper. Delete any link you don't have. -->
-  <div class="pub">
-    <p class="title">[Paper title]</p>
-    <p><strong>[Your Name]</strong>, [Coauthor], [Coauthor]</p>
-    <p class="muted">[Venue], [Year]</p>
-    <p class="links"><a href="#">Paper</a> <a href="#">Project</a> <a href="#">Code</a></p>
+<main id="main">
+  <div class="intro">
+    <div class="bio">
+      <h1>Zijun Xiao <span lang="zh-Hans">肖子骏</span></h1>
+      <p class="role">M.S. student in Computer Science · <a href="https://www.gatech.edu/">Georgia Tech</a></p>
+      <p>I study how to turn 3D reconstructions into scenes people can walk through, edit, and simulate.</p>
+      <p>My research combines real-time rendering, 3D Gaussian splatting, and physical simulation. I’m interested in how these scenes can generate training data for world models.</p>
+      <div class="contact">
+        <a href="mailto:zxiao316@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>zxiao316@gatech.edu</a>
+        <a href="https://github.com/Seanwilliam2077" class="ext">GitHub</a>
+      </div>
+    </div>
+    <figure class="knotbox" aria-label="Interactive Gaussian splatting illustration">
+      <div class="canvaswrap"><canvas id="knot" tabindex="0" aria-label="Trefoil knot rendered with Gaussian splats. Drag or use the arrow keys to rotate. Press Home to reset.">A trefoil knot rendered with Gaussian splats</canvas></div>
+      <figcaption><span>6,100 splats</span><span class="dot">·</span> Drag to rotate <button id="knot-reset" type="button" aria-label="Reset knot orientation" title="Reset orientation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.2 6.2 0 1 1 .6 5M4 3.6V8h4.3"/></svg></button></figcaption>
+    </figure>
   </div>
-
-  <div class="pub">
-    <p class="title">[Paper title]</p>
-    <p>[Coauthor], <strong>[Your Name]</strong>, [Coauthor]</p>
-    <p class="muted">[Venue], [Year]</p>
-    <p class="links"><a href="#">Paper</a> <a href="#">Code</a></p>
-  </div>
-
-  <h2>Experience</h2>
-  <div class="row"><span>[Role], [Company or lab]</span><span class="muted">[Start] – [End]</span></div>
-  <div class="row"><span>[Role], [Company or lab]</span><span class="muted">[Start] – [End]</span></div>
-
-  <h2>Education</h2>
-  <div class="row"><span>[Degree] in [Major], [University]</span><span class="muted">[Start] – [End]</span></div>
-  <div class="row"><span>[Degree] in [Major], [University]</span><span class="muted">[Start] – [End]</span></div>
+  <section id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Selected research</h2>
+    <article class="study">
+      <figure class="compare">
+        <div class="images" style="--split:48%">
+          <img src="assets/reconstruction.jpg" width="1024" height="572" alt="Blender reconstruction of a room with computer desks and a central column.">
+          <img class="before" src="assets/reference.jpg" width="1024" height="572" alt="Reference image of the same interior.">
+          <span aria-hidden="true" class="side left">Reference</span><span aria-hidden="true" class="side right">Blender</span>
+          <div class="rail" aria-hidden="true"><span><svg viewBox="0 0 20 20"><path d="m7 6-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+          <input type="range" min="0" max="100" value="48" aria-label="Compare reference image with Blender reconstruction">
+        </div>
+        <figcaption>Drag the divider to compare the same room.</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>From one image to an editable scene</h3>
+        <p>I used object recognition and geometric placement rules to reconstruct an interior. With a manually adjusted camera pose, the pipeline placed 127 actors in Unreal Engine 5.</p>
+        <p>In a separate Blender experiment on the same image, nine rounds of refinement raised the edge F-score from 0.260 to 0.650.</p>
+        <div class="links"><a class="ext" href="https://seanwilliam2077.github.io/AI-PCG-Scene/">Project</a><a class="ext" href="https://github.com/Seanwilliam2077/AI-PCG-Scene">Code</a></div>
+      </div>
+    </article>
+    <article class="study">
+      <figure class="plot">
+        <div class="plotbody">
+          <h4>Camera positions inside dense splats</h4>
+          <div class="bar"><span>Character shell only</span><strong>14.9%</strong></div>
+          <div class="track"><div style="width:93.125%"></div></div>
+          <div class="bar"><span>With camera layer</span><strong>1.0%</strong></div>
+          <div class="track"><div style="width:6.25%"></div></div>
+        </div>
+        <figcaption>One aerial scene · 64 characters · 45 seconds per run</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>Walking through Gaussian scenes</h3>
+        <p>Characters need solid ground. A third-person camera also needs a clear view. I built separate collision surfaces for the two from a Gaussian scene, without the original camera poses.</p>
+        <p>Adding the camera layer reduced the share of samples inside dense splats from 14.9% to 1.0%. The camera moved closer to the character, from 3.06 m to 2.63 m on average.</p>
+        <div class="links"><a class="ext" href="https://github.com/Seanwilliam2077/3dgs-collision/blob/main/README.md#L280-L297">Experiment</a><a class="ext" href="https://github.com/Seanwilliam2077/3dgs-collision">Code</a></div>
+      </div>
+    </article>
+    <article class="study">
+      <figure class="plot">
+        <div class="plotbody scan">
+          <h4>Foreground refinement on iPhone</h4>
+          <table>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pixels outside mask</th><td>219,883</td><td>194,053</td></tr>
+              <tr><th scope="row">Subject recall</th><td>97.14%</td><td>96.90%</td></tr>
+              <tr><th scope="row">Subject splats</th><td>43,764</td><td>42,347</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>One scan · 14 held-out views · Automatic masks</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>On-device reconstruction with phocoscan</h3>
+        <p>I built an iPhone prototype that captures camera poses with ARKit and trains Gaussian splats locally using Metal. It can pause training and resume from a checkpoint.</p>
+        <p>I used silhouettes from multiple views to refine the subject boundary. On one scan, the number of visible pixels outside the masks fell by 11.75%, with a small drop in recall.</p>
+        <div class="links"><a class="ext" href="https://github.com/Seanwilliam2077/phocoscan/blob/main/docs/ON-DEVICE-TRAINING-V6.md#L18-L41">Evaluation</a><a class="ext" href="https://github.com/Seanwilliam2077/phocoscan">Code</a></div>
+      </div>
+    </article>
+  </section>
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">Software &amp; writing</h2>
+    <div class="short">
+      <h3><a class="ext" href="https://seanwilliam2077.github.io/3dgs-walkthrough/">3D Gaussian Splatting Walkthrough</a></h3>
+      <p>A Chinese-language guide with interactive experiments on projection, alpha blending, and adaptive training.</p>
+    </div>
+    <div class="short">
+      <h3><a class="ext" href="https://github.com/Seanwilliam2077/video-to-hoi">Video to Human–Object Interaction</a></h3>
+      <p>For the NVIDIA Video to Data Challenge, I prepared inputs for 30 videos and built the tool that combined our team’s human and object tracks.</p>
+    </div>
+  </section>
+  <section id="background" aria-labelledby="bg-title">
+    <h2 id="bg-title">Background</h2>
+    <div class="columns">
+      <div>
+        <h3>Education</h3>
+        <div class="entry"><strong>Georgia Institute of Technology</strong><p>M.S. in Computer Science · Expected June 2027</p></div>
+        <div class="entry"><strong>Savannah College of Art and Design</strong><p>M.A. · Game development · 2025</p></div>
+        <div class="entry"><strong>South China Normal University</strong><p>Bachelor’s degree in finance · 2023</p></div>
+      </div>
+      <div>
+        <h3>Experience</h3>
+        <div class="entry"><strong>Georgia Tech</strong><p>Computer graphics research · May 2026 – present</p></div>
+        <div class="entry"><strong>Tencent Games</strong><p>Dec 2025 – present</p><p>I now focus on applied research after working on neural rendering and procedural content generation.</p></div>
+        <div class="entry"><strong>Seasun Games (Kingsoft)</strong><p>Technical artist · Jul – Dec 2023</p></div>
+      </div>
+    </div>
+  </section>
 </main>
-
+<footer><span>© 2027 Zijun Xiao</span><a href="mailto:zxiao316@gatech.edu">Email</a><a href="Zijun-Xiao-Academic-CV.pdf" download>Download CV (PDF)</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
