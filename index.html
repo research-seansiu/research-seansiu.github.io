@@ -7,17 +7,17 @@
   <meta name="author" content="Zijun Xiao">
   <meta name="description" content="Zijun Xiao is a computer science master’s student at Georgia Tech working on computer graphics, 3D reconstruction and physical simulation.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="page.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="page.js?v=3" defer></script>
 </head>
 <body>
   <main>
     <header class="profile">
       <div class="bio">
         <h1>Zijun Xiao</h1>
-        <p>I’m a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a>, where I study computer graphics and physical simulation. I also work as a technical artist and applied scientist at Tencent.</p>
-        <p>I’m interested in how to turn a 3D reconstruction into a scene you can walk through, edit, and simulate. I’m currently exploring whether one set of particles can support both fluid simulation and real-time rendering in scenes represented by 3D Gaussians.</p>
-        <p>I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a> and <a href="https://github.com/Seanwilliam2077/3dgs-collision">add collisions to Gaussian scenes</a>. I wrote an <a href="https://seanwilliam2077.github.io/3dgs-walkthrough/">interactive guide to 3D Gaussian splatting</a> in Chinese.</p>
+        <p>I’m a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a>, where I study computer graphics and physical simulation. I’m also a technical artist and applied scientist at Tencent.</p>
+        <p>My <a href="#research">research</a> asks how to simulate motion in reconstructed scenes while giving artists control over what happens and when. At Tencent, I work on <a href="#industry-projects">tools for creating and capturing 3D environments</a> and on synthetic data for world models.</p>
+        <p>I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a> and <a href="https://github.com/Seanwilliam2077/3dgs-collision">add collisions to Gaussian scenes</a>. I also wrote an <a href="https://seanwilliam2077.github.io/3dgs-walkthrough/">interactive guide to 3D Gaussian splatting</a> in Chinese.</p>
         <p>Before Georgia Tech, I earned an M.A. at the Savannah College of Art and Design, where I studied game development, and a bachelor’s degree in finance at South China Normal University.</p>
         <nav class="contact" aria-label="Contact and profiles">
           <a href="mailto:zxiao316@gatech.edu">Email</a><span aria-hidden="true">/</span>
@@ -28,10 +28,77 @@
     </header>
 
     <section id="research" aria-labelledby="research-title">
+      <h2 class="section-head" id="research-title">Research</h2>
+      <article class="entry study">
+        <canvas id="flow" class="sketch" width="640" height="480" role="img" aria-label="Particles advected by two counter-rotating vortices."></canvas>
+        <div>
+          <h3>Fluid simulation and rendering with 3D Gaussians</h3>
+          <div class="kind"><em>Ongoing research at Georgia Tech</em></div>
+          <p>When a sheet of water breaks into droplets, its surface mesh may need to be rebuilt at every frame. I’m studying whether the particles that carry the fluid’s motion can also serve as the Gaussians we render. One challenge is deciding where to add detail as the fluid stretches, while keeping the scene interactive.</p>
+          <div class="example" hidden>
+            <button type="button" class="example-link" aria-controls="flow-note" aria-expanded="false">Compare particles and splats</button>
+            <div id="flow-note" class="explanation" hidden>
+              <p>In this 2D example, two counter-rotating vortices carry 2,800 points. Both views use the same positions. Only the way each particle is drawn changes.</p>
+              <div class="choices" role="group" aria-label="How to draw the same particle positions">
+                <button type="button" data-mode="points" aria-pressed="false">Particle centers</button>
+                <button type="button" data-mode="splats" aria-pressed="true">Gaussian splats</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="entry study">
+        <canvas id="timing" class="sketch" width="640" height="480" role="img" aria-label="Illustration of a falling ball reaching the ground on different frames as the simulation step changes."></canvas>
+        <div>
+          <h3>Preserving timing in physically based animation</h3>
+          <div class="kind"><em>Ongoing research</em></div>
+          <p>An artist times an impact to a particular frame. Later, a finer simulation moves the impact by one frame and the shot falls out of sync. I study how to tell which events will keep their timing when the solver changes, and how to adjust the original controls when they won’t.</p>
+          <div class="example" hidden>
+            <button type="button" class="example-link" aria-controls="timing-note" aria-expanded="false">Try a timing example</button>
+            <div id="timing-note" class="explanation" hidden>
+              <p>A ball rolls off a 1.10 m ledge with zero vertical speed. Gravity is 9.81 m/s². The animation runs at 30 fps, starting at frame 0. Change the number of semi-implicit Euler steps per frame and watch the first frame that registers contact.</p>
+              <div class="choices" role="group" aria-label="Simulation steps per frame">
+                <button type="button" data-steps="1" aria-pressed="true">1 step</button>
+                <button type="button" data-steps="4" aria-pressed="false">4 steps</button>
+                <button type="button" data-steps="16" aria-pressed="false">16 steps</button>
+              </div>
+              <p id="timing-result" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="industry-projects" aria-labelledby="industry-projects-title">
+      <h2 class="section-head" id="industry-projects-title">Industry Projects</h2>
+      <article class="entry applied">
+        <div>
+          <h3>Agentic PCG</h3>
+          <em>Tencent, 2026</em>
+        </div>
+        <p>I built tools that turn natural-language instructions into editable level layouts in Unreal Engine. Designers can change placement rules and preview how a new arrangement affects the scene.</p>
+      </article>
+      <article class="entry applied">
+        <div>
+          <h3>3DGS Reconstruction</h3>
+          <em>Tencent, 2026</em>
+        </div>
+        <p>I worked on a prototype for bringing real environments into a game engine using 3D Gaussian splatting. Two challenges are capturing surfaces hidden from the initial viewpoint and keeping exposure consistent across views.</p>
+      </article>
+      <article class="entry applied">
+        <div>
+          <h3>Synthetic Video for World Models</h3>
+          <em>Tencent, 2026</em>
+        </div>
+        <p>I helped prototype a way to generate training videos by moving a virtual camera through procedural scenes. Each frame comes with its depth map and camera pose, so objects in the video can be located in 3D.</p>
+      </article>
+    </section>
+
+    <section id="other-projects" aria-labelledby="other-projects-title">
       <div class="section-head">
-        <h2 id="research-title">Research</h2>
+        <h2 id="other-projects-title">Other Projects</h2>
         <div id="filters" hidden>
-          <div class="categories" role="group" aria-label="Filter research projects">
+          <div class="categories" role="group" aria-label="Filter other projects">
             <button type="button" data-filter="selected">Selected</button>
             <button type="button" data-filter="vision">3D Reconstruction</button>
             <button type="button" data-filter="graphics">Graphics and Simulation</button>
@@ -50,8 +117,8 @@
           <div>
             <h3><a href="https://github.com/Seanwilliam2077/3dgs-collision">Collision Geometry for 3D Gaussian Scenes</a></h3>
             <div class="byline"><strong>Zijun Xiao</strong></div>
-            <div class="kind"><em>Research project</em>, 2026</div>
-            <p>I built separate collision surfaces for characters and cameras from Gaussian splats. In one aerial scene in Unreal Engine, adding the camera surface reduced the share of camera positions inside dense splats from 14.9% to 1.0%.</p>
+            <div class="kind"><em>Unreal Engine project</em>, 2026</div>
+            <p>I built separate collision surfaces for characters and cameras from Gaussian splats. In one aerial scene, adding the camera layer reduced camera samples inside dense splats from 14.9% to 1.0%. The camera stayed closer to the character, at 2.63 m on average versus 3.06 m before.</p>
             <div class="links">
               <a href="https://github.com/Seanwilliam2077/3dgs-collision/blob/main/README.md#ue-%E5%AE%9E%E6%B5%8B">Results</a>
               <span aria-hidden="true">|</span>
@@ -67,8 +134,8 @@
           <div>
             <h3><a href="https://github.com/Seanwilliam2077/phocoscan">phocoscan — On-Device 3D Gaussian Splatting on iPhone</a></h3>
             <div class="byline"><strong>Zijun Xiao</strong></div>
-            <div class="kind"><em>Research project</em>, 2026</div>
-            <p>phocoscan uses ARKit camera poses to train Gaussian splats directly on an iPhone with Metal. Across 14 evaluation views of one scan, silhouette refinement reduced visible pixels outside the automatic masks by 11.75%, with a small drop in recall.</p>
+            <div class="kind"><em>iOS prototype</em>, 2026</div>
+            <p>phocoscan uses ARKit camera poses to train Gaussian splats directly on an iPhone with Metal. Across 14 evaluation views of one scan, silhouette refinement reduced visible pixels outside the automatic masks by 11.75%, while subject recall fell from 97.14% to 96.90%.</p>
             <div class="links">
               <a href="https://github.com/Seanwilliam2077/phocoscan/blob/main/docs/ON-DEVICE-TRAINING-V6.md#paired-result">Evaluation</a>
               <span aria-hidden="true">|</span>
