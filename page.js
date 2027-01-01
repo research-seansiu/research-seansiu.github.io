@@ -34,6 +34,25 @@ showAll.addEventListener('click', () => {
 filterProjects('selected');
 filters.hidden = false;
 
+// Keep direct MP4 links for new tabs and browsers without dialog support.
+const demo = document.getElementById('so101-demo');
+if (demo?.showModal) {
+  const video = demo.querySelector('video');
+  for (const link of document.querySelectorAll('#so101 a[href$=".mp4"]:not(dialog a)')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      demo.showModal();
+      video.play().catch(() => {}); // Native controls remain available if playback is blocked.
+    });
+  }
+  demo.addEventListener('close', () => {
+    video.pause();
+    video.currentTime = 0;
+  });
+}
+
 // Small, self-contained teaching examples. They use no experimental or company data.
 function prepareSketch(id) {
   const canvas = document.getElementById(id);

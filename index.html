@@ -7,8 +7,8 @@
   <meta name="author" content="Zijun Xiao">
   <meta name="description" content="Zijun Xiao is an Applied Scientist at Tencent and a computer science master’s student at Georgia Tech. Research areas include 3D reconstruction, simulation, and synthetic data for world models.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
-  <link rel="stylesheet" href="style.css?v=8">
-  <script src="page.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="page.js?v=6" defer></script>
 </head>
 <body>
   <main>
@@ -224,6 +224,32 @@
               <a href="https://github.com/Seanwilliam2077/phocoscan">Code</a>
             </div>
           </div>
+        </article>
+
+        <article id="so101" class="entry illustrated" data-topic="graphics" data-selected>
+          <a class="thumbnail" href="assets/so101.mp4" aria-label="Watch the SO-101 pick-and-place simulation">
+            <img src="assets/so101.jpg" width="640" height="480" loading="lazy" alt="The simulated SO-101 arm holding a blue block above a tray with a sloped rim.">
+          </a>
+          <div>
+            <h3><a href="assets/so101.mp4">SO-101 Robotic Manipulation</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Personal project · Isaac Sim</em>, 2026</div>
+            <p>I simulated an SO-101 arm picking up a block and releasing it over a tray with a sloped rim. In this run, I set the release target 4&nbsp;mm off center. The block touched the rim and settled 1.9&nbsp;mm from the tray’s center.</p>
+            <div class="links">
+              <a href="assets/so101.mp4">Demo (5 s)</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/TheRobotStudio/SO-ARM100">Arm by TheRobotStudio</a>
+            </div>
+          </div>
+          <dialog id="so101-demo" class="demo" aria-labelledby="so101-demo-title" closedby="any">
+            <form method="dialog">
+              <strong id="so101-demo-title">SO-101 Robotic Manipulation</strong>
+              <button type="submit">Close</button>
+            </form>
+            <video controls playsinline preload="none" width="1440" height="1080" poster="assets/so101.jpg" src="assets/so101.mp4" aria-label="Pick-and-place simulation in Isaac Sim, rendered in Blender">
+              <a href="assets/so101.mp4">Open the simulation video</a>
+            </video>
+          </dialog>
         </article>
 
         <article class="entry illustrated" data-topic="vision">
