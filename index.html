@@ -7,8 +7,8 @@
   <meta name="author" content="Zijun Xiao">
   <meta name="description" content="Zijun Xiao is an Applied Scientist at Tencent and a computer science master’s student at Georgia Tech. Research areas include 3D reconstruction, simulation, and synthetic data for world models.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="page.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="page.js?v=5" defer></script>
 </head>
 <body>
   <main>
@@ -29,6 +29,59 @@
 
     <section id="research" aria-labelledby="research-title">
       <h2 class="section-head" id="research-title">Research</h2>
+      <article class="entry study" id="splatfire">
+        <a class="sketch" href="assets/splatfire.jpg">
+          <img src="assets/splatfire.jpg" width="960" height="540" alt="Simulated flames rising through a cluster of red flowers against dark green leaves.">
+        </a>
+        <div>
+          <h3>SplatFire: Fire Simulation with 3D Gaussian Splatting</h3>
+          <div class="kind"><em>Ongoing research</em></div>
+          <p>I use 3D Gaussians to simulate and render fire in reconstructed scenes. As material burns away, the contacts that support it weaken. I study how to update those contacts as the fire spreads so the simulation can determine which pieces break away and when.</p>
+          <div class="galleries">
+            <details class="example" name="splatfire-view" id="splatfire-scenes">
+              <summary class="example-link">View scenes</summary>
+              <div class="explanation">
+                <div class="choices" role="group" aria-label="Reconstructed scene" hidden>
+                  <button type="button" data-view="flower" aria-pressed="true">Flower</button>
+                  <button type="button" data-view="horns" aria-pressed="false">Horns</button>
+                  <button type="button" data-view="stump" aria-pressed="false">Stump</button>
+                </div>
+                <div aria-live="polite">
+                  <a data-frame="flower" href="assets/splatfire.jpg">
+                    <img src="assets/splatfire.jpg" width="960" height="540" loading="lazy" alt="Flower. Yellow flames illuminate red petals against a dark background.">
+                  </a>
+                  <a data-frame="horns" href="assets/splatfire-horns.jpg">
+                    <img src="assets/splatfire-horns.jpg" width="960" height="540" loading="lazy" alt="Horns. A simulated flame rises in front of a horned skull on display.">
+                  </a>
+                  <a data-frame="stump" href="assets/splatfire-stump.jpg">
+                    <img src="assets/splatfire-stump.jpg" width="1600" height="900" loading="lazy" alt="Stump. A fire lights up a hollow beneath the roots of a fallen tree.">
+                  </a>
+                </div>
+                <small>Flower and Horns from <a href="https://www.matthewtancik.com/nerf">LLFF</a>. Stump from <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al.), reconstructed by <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">Kerbl et al.</a></small>
+              </div>
+            </details>
+            <details class="example" name="splatfire-view" id="splatfire-comparison">
+              <summary class="example-link">Compare two simulations</summary>
+              <div class="explanation">
+                <p>Both runs allow the same number of contacts. Only the adaptive run can change which contacts are available. Compare the flames over the front apple at the same instant from the same viewpoint.</p>
+                <div class="choices" role="group" aria-label="Which contacts can carry the load" hidden>
+                  <button type="button" data-view="adaptive" aria-pressed="true">Adaptive contacts</button>
+                  <button type="button" data-view="fixed" aria-pressed="false">Fixed contacts</button>
+                </div>
+                <div aria-live="polite">
+                  <a data-frame="adaptive" href="assets/splatfire-adaptive.jpg">
+                    <img src="assets/splatfire-adaptive.jpg" width="1920" height="1080" loading="lazy" alt="Adaptive contacts. Flames rise to the right of the red apple in front.">
+                  </a>
+                  <a data-frame="fixed" href="assets/splatfire-fixed.jpg">
+                    <img src="assets/splatfire-fixed.jpg" width="1920" height="1080" loading="lazy" alt="Fixed contacts. Flames spread across the front apple near its stem.">
+                  </a>
+                </div>
+                <small>Scene reconstructed from <a href="https://roboimagedata.compute.dtu.dk/?page_id=36">DTU scan 63</a> (Jensen et al., CVPR 2014).</small>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
       <article class="entry study">
         <canvas id="flow" class="sketch" width="640" height="480" role="img" aria-label="Particles advected by two counter-rotating vortices."></canvas>
         <div>

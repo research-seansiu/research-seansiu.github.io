@@ -173,5 +173,13 @@ function timingSketch() {
   });
 }
 
+for (const gallery of document.querySelectorAll('#splatfire details')) {
+  const frames = gallery.querySelectorAll('[data-frame]');
+  connectChoices(gallery, ({view}) => {
+    for (const frame of frames) frame.hidden = frame.dataset.frame !== view;
+  });
+  gallery.querySelector('.choices').hidden = false;
+}
+
 if (document.getElementById('flow').getContext('2d')) flowSketch();
 if (document.getElementById('timing').getContext('2d')) timingSketch();

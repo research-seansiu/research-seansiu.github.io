@@ -174,7 +174,14 @@ footer { margin: 42px 20px 32px; text-align: right; font-size: 13px; }
 }
 .example-link:hover { color: #f09228; }
 .example-link::after { content: ' +'; }
-.example-link[aria-expanded="true"]::after { content: ' −'; }
+.example-link[aria-expanded="true"]::after, details[open] > .example-link::after { content: ' −'; }
+summary.example-link { display: block; width: fit-content; cursor: pointer; }
+summary.example-link::-webkit-details-marker { display: none; }
+#splatfire:has(details[open]) .sketch { align-self: start; }
+#splatfire .galleries { grid-column: 1 / -1; }
+#splatfire details:not([open]) { display: inline-block; }
+#splatfire details:first-child:not([open]) { margin-right: 12px; }
+#splatfire [data-frame] { display: block; margin: 10px 0 6px; }
 .explanation { color: #333; }
 .choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .choices button {
