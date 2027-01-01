@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; height: auto; }
 .contact {
   display: flex;
   justify-content: space-between;
-  max-width: 190px;
+  max-width: 120px;
   line-height: 25px;
   margin: 18px auto;
 }
@@ -126,7 +126,7 @@ footer { margin: 42px 20px 32px; text-align: right; font-size: 13px; }
   .profile { display: flex; flex-direction: column-reverse; gap: 16px; padding-bottom: 4px; }
   .portrait { width: min(38vw, 158px); }
   h1 { padding: 0; font-size: 30px; line-height: 1.15; }
-  .contact { max-width: 212px; margin: 12px auto 0; line-height: 36px; }
+  .contact { max-width: 136px; margin: 12px auto 0; line-height: 36px; }
   .section-head { padding-block: 16px; }
   .categories { max-width: 360px; margin: 12px auto 0; }
   .categories button { padding: 8px 12px; }
