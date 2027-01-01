@@ -2,133 +2,159 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Zijun Xiao 肖子骏 | Computer Graphics</title>
-  <meta name="description" content="Zijun Xiao studies real-time rendering, 3D Gaussian splatting, and physical simulation at Georgia Tech. Explore research projects, code, and an academic CV.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zijun Xiao</title>
   <meta name="author" content="Zijun Xiao">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Zijun Xiao is a computer science master’s student at Georgia Tech working on computer graphics, 3D reconstruction and physical simulation.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="knot.js" defer></script>
-  <script src="page.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="page.js?v=2" defer></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to main content</a>
-<header class="mast">
-  <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="33" height="33"> <span>Graphics &amp; Simulation</span></a>
-  <nav aria-label="Main">
-    <a href="#research">Research</a><a href="#background">Background</a>
-    <a class="cv" href="Zijun-Xiao-Academic-CV.pdf" aria-label="Open academic CV, PDF"><span><span class="wide">Academic </span>CV</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-  </nav>
-</header>
-<main id="main">
-  <div class="intro">
-    <div class="bio">
-      <h1>Zijun Xiao <span lang="zh-Hans">肖子骏</span></h1>
-      <p class="role">M.S. student in Computer Science · <a href="https://www.gatech.edu/">Georgia Tech</a></p>
-      <p>I study how to turn 3D reconstructions into scenes people can walk through, edit, and simulate.</p>
-      <p>My research combines real-time rendering, 3D Gaussian splatting, and physical simulation. I’m interested in how these scenes can generate training data for world models.</p>
-      <div class="contact">
-        <a href="mailto:zxiao316@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>zxiao316@gatech.edu</a>
-        <a href="https://github.com/Seanwilliam2077" class="ext">GitHub</a>
+<body>
+  <main>
+    <header class="profile">
+      <div class="bio">
+        <h1>Zijun Xiao</h1>
+        <p>I’m a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a>, where I study computer graphics and physical simulation. I also work on applied research at Tencent Games.</p>
+        <p>I’m interested in how to turn a 3D reconstruction into a scene you can walk through, edit, and simulate. I’m currently exploring whether one set of particles can support both fluid simulation and real-time rendering in scenes represented by 3D Gaussians.</p>
+        <p>I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a>, <a href="https://seanwilliam2077.github.io/AI-PCG-Scene/">reconstruct editable rooms from a single image</a>, and <a href="https://github.com/Seanwilliam2077/3dgs-collision">add collisions to Gaussian scenes</a>. I wrote an <a href="https://seanwilliam2077.github.io/3dgs-walkthrough/">interactive guide to 3D Gaussian splatting</a> in Chinese.</p>
+        <p>Before Georgia Tech, I earned an M.A. at the Savannah College of Art and Design, where I studied game development, and a bachelor’s degree in finance at South China Normal University.</p>
+        <nav class="contact" aria-label="Contact and profiles">
+          <a href="mailto:zxiao316@gatech.edu">Email</a><span aria-hidden="true">/</span>
+          <a href="Zijun-Xiao-Academic-CV.pdf" type="application/pdf">CV</a><span aria-hidden="true">/</span>
+          <a href="https://github.com/Seanwilliam2077">GitHub</a>
+        </nav>
       </div>
-    </div>
-    <figure class="knotbox" aria-label="Interactive Gaussian splatting illustration">
-      <div class="canvaswrap"><canvas id="knot" tabindex="0" aria-label="Trefoil knot rendered with Gaussian splats. Drag or use the arrow keys to rotate. Press Home to reset.">A trefoil knot rendered with Gaussian splats</canvas></div>
-      <figcaption><span>6,100 splats</span><span class="dot">·</span> Drag to rotate <button id="knot-reset" type="button" aria-label="Reset knot orientation" title="Reset orientation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.2 6.2 0 1 1 .6 5M4 3.6V8h4.3"/></svg></button></figcaption>
-    </figure>
-  </div>
-  <section id="research" aria-labelledby="research-title">
-    <h2 id="research-title">Selected research</h2>
-    <article class="study">
-      <figure class="compare">
-        <div class="images" style="--split:48%">
-          <img src="assets/reconstruction.jpg" width="1024" height="572" alt="Blender reconstruction of a room with computer desks and a central column.">
-          <img class="before" src="assets/reference.jpg" width="1024" height="572" alt="Reference image of the same interior.">
-          <span aria-hidden="true" class="side left">Reference</span><span aria-hidden="true" class="side right">Blender</span>
-          <div class="rail" aria-hidden="true"><span><svg viewBox="0 0 20 20"><path d="m7 6-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
-          <input type="range" min="0" max="100" value="48" aria-label="Compare reference image with Blender reconstruction">
+      <!-- portrait -->
+    </header>
+
+    <section id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title">Research</h2>
+        <div id="filters" hidden>
+          <div class="categories" role="group" aria-label="Filter research projects">
+            <button type="button" data-filter="selected">Selected</button>
+            <button type="button" data-filter="vision">3D Reconstruction</button>
+            <button type="button" data-filter="graphics">Graphics and Simulation</button>
+            <button type="button" data-filter="all">All</button>
+          </div>
+          <p class="note">Selected projects shown. <button type="button" id="show-all">See all projects</button> in 3D reconstruction, graphics, and simulation.</p>
+          <span class="sr-only" role="status"></span>
         </div>
-        <figcaption>Drag the divider to compare the same room.</figcaption>
-      </figure>
-      <div class="explain">
-        <h3>From one image to an editable scene</h3>
-        <p>I used object recognition and geometric placement rules to reconstruct an interior. With a manually adjusted camera pose, the pipeline placed 127 actors in Unreal Engine 5.</p>
-        <p>In a separate Blender experiment on the same image, nine rounds of refinement raised the edge F-score from 0.260 to 0.650.</p>
-        <div class="links"><a class="ext" href="https://seanwilliam2077.github.io/AI-PCG-Scene/">Project</a><a class="ext" href="https://github.com/Seanwilliam2077/AI-PCG-Scene">Code</a></div>
       </div>
-    </article>
-    <article class="study">
-      <figure class="plot">
-        <div class="plotbody">
-          <h4>Camera positions inside dense splats</h4>
-          <div class="bar"><span>Character shell only</span><strong>14.9%</strong></div>
-          <div class="track"><div style="width:93.125%"></div></div>
-          <div class="bar"><span>With camera layer</span><strong>1.0%</strong></div>
-          <div class="track"><div style="width:6.25%"></div></div>
+
+      <div id="projects">
+        <article class="entry" data-topic="graphics" data-selected>
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/3dgs-collision" aria-label="View 3DGS Collision on GitHub">
+            <img src="assets/collision.svg" width="200" height="114" alt="Diagram of a character following a path over a voxel collision surface.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/3dgs-collision">Collision Geometry for 3D Gaussian Scenes</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Research project</em>, 2026</div>
+            <p>I built separate collision surfaces for characters and cameras from Gaussian splats. In one aerial scene in Unreal Engine, adding the camera surface reduced the share of camera positions inside dense splats from 14.9% to 1.0%.</p>
+            <div class="links">
+              <a href="https://github.com/Seanwilliam2077/3dgs-collision/blob/main/README.md#ue-%E5%AE%9E%E6%B5%8B">Results</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/3dgs-collision">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-topic="vision" data-selected>
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/phocoscan" aria-label="View phocoscan on GitHub">
+            <img src="assets/phocoscan.svg" width="200" height="114" alt="Diagram of three camera views of a vase represented by Gaussian splats.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/phocoscan">phocoscan — On-Device 3D Gaussian Splatting on iPhone</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Research project</em>, 2026</div>
+            <p>phocoscan uses ARKit camera poses to train Gaussian splats directly on an iPhone with Metal. Across 14 evaluation views of one scan, silhouette refinement reduced visible pixels outside the automatic masks by 11.75%, with a small drop in recall.</p>
+            <div class="links">
+              <a href="https://github.com/Seanwilliam2077/phocoscan/blob/main/docs/ON-DEVICE-TRAINING-V6.md#paired-result">Evaluation</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/phocoscan">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-topic="vision" data-selected>
+          <a class="thumbnail comparison" href="https://seanwilliam2077.github.io/AI-PCG-Scene/" aria-label="View the single-image scene reconstruction project">
+            <img src="assets/reconstruction.jpg" width="1024" height="572" alt="Reconstructed interior with desks and a central column, rendered in Blender.">
+            <img class="reference" src="assets/reference.jpg" width="1024" height="572" alt="">
+          </a>
+          <div>
+            <h3><a href="https://seanwilliam2077.github.io/AI-PCG-Scene/">AI-PCG-Scene — From a Single Image to an Editable 3D Scene</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Research project</em>, 2026</div>
+            <p>Given one indoor image and a manually adjusted camera pose, my pipeline placed 127 actors in Unreal Engine 5. A separate Blender experiment on the same image improved the edge F-score from 0.260 to 0.650 over nine iterations.</p>
+            <div class="links">
+              <a href="https://seanwilliam2077.github.io/AI-PCG-Scene/">Project Page</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/AI-PCG-Scene">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-topic="vision">
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/video-to-hoi" aria-label="View Video-to-HOI on GitHub">
+            <img src="assets/label-evidence.jpg" width="1000" height="826" loading="lazy" alt="Video frames used to analyze hand contact with a box.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/video-to-hoi">Reconstructing Human–Object Interactions from Monocular Video</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong> and teammates</div>
+            <div class="kind"><em>NVIDIA Video to Data Challenge, Track 1</em>, 2026</div>
+            <p>I prepared 30 videos for reconstruction and built the submission tool that combined our team’s human and object tracks, smoothing each separately over time.</p>
+            <div class="links">
+              <a href="https://seanwilliam2077.github.io/video-to-hoi/team-contact-plan.html">Contact Analysis</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/video-to-hoi">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-topic="graphics">
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/infinigen-web" aria-label="View Infinigen Web Studio on GitHub">
+            <img src="assets/material_bricks.png" width="512" height="512" loading="lazy" alt="A procedural brick material rendered on a torus in Infinigen.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/infinigen-web">Infinigen Web Studio</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Open-source software</em>, 2026</div>
+            <p>I built a local web interface for Princeton’s Infinigen. Users can generate materials, furniture, and rooms, then reproduce each result using its random seed and the corresponding command.</p>
+            <div class="links">
+              <a href="https://github.com/Seanwilliam2077/infinigen-web/blob/main/docs/room-generation-pipeline.md">Room Generation Guide</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/infinigen-web">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="industry" aria-labelledby="industry-title">
+      <h2 class="section-head" id="industry-title">Industry Experience</h2>
+      <article class="entry">
+        <img src="assets/tencent.png" width="256" height="256" class="company" alt="" loading="lazy">
+        <div>
+          <h3>Applied Research</h3>
+          Tencent Games
+          <em class="dates">December 2025 – Present</em>
+          <p>My current focus is applied research. Previously, I worked on neural rendering and built tools for procedural scene generation in Unreal Engine as a technical artist.</p>
         </div>
-        <figcaption>One aerial scene · 64 characters · 45 seconds per run</figcaption>
-      </figure>
-      <div class="explain">
-        <h3>Walking through Gaussian scenes</h3>
-        <p>Characters need solid ground. A third-person camera also needs a clear view. I built separate collision surfaces for the two from a Gaussian scene, without the original camera poses.</p>
-        <p>Adding the camera layer reduced the share of samples inside dense splats from 14.9% to 1.0%. The camera moved closer to the character, from 3.06 m to 2.63 m on average.</p>
-        <div class="links"><a class="ext" href="https://github.com/Seanwilliam2077/3dgs-collision/blob/main/README.md#L280-L297">Experiment</a><a class="ext" href="https://github.com/Seanwilliam2077/3dgs-collision">Code</a></div>
-      </div>
-    </article>
-    <article class="study">
-      <figure class="plot">
-        <div class="plotbody scan">
-          <h4>Foreground refinement on iPhone</h4>
-          <table>
-            <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Pixels outside mask</th><td>219,883</td><td>194,053</td></tr>
-              <tr><th scope="row">Subject recall</th><td>97.14%</td><td>96.90%</td></tr>
-              <tr><th scope="row">Subject splats</th><td>43,764</td><td>42,347</td></tr>
-            </tbody>
-          </table>
+      </article>
+      <article class="entry">
+        <img src="assets/seasun.png" width="246" height="246" class="company seasun" alt="" loading="lazy">
+        <div>
+          <h3>Technical Artist</h3>
+          Seasun Games (Kingsoft)
+          <em class="dates">July 2023 – December 2023</em>
+          <p>I checked rendering during a game engine migration and profiled draw calls, overdraw, and GPU memory use in complex scenes.</p>
         </div>
-        <figcaption>One scan · 14 held-out views · Automatic masks</figcaption>
-      </figure>
-      <div class="explain">
-        <h3>On-device reconstruction with phocoscan</h3>
-        <p>I built an iPhone prototype that captures camera poses with ARKit and trains Gaussian splats locally using Metal. It can pause training and resume from a checkpoint.</p>
-        <p>I used silhouettes from multiple views to refine the subject boundary. On one scan, the number of visible pixels outside the masks fell by 11.75%, with a small drop in recall.</p>
-        <div class="links"><a class="ext" href="https://github.com/Seanwilliam2077/phocoscan/blob/main/docs/ON-DEVICE-TRAINING-V6.md#L18-L41">Evaluation</a><a class="ext" href="https://github.com/Seanwilliam2077/phocoscan">Code</a></div>
-      </div>
-    </article>
-  </section>
-  <section class="more" aria-labelledby="more-title">
-    <h2 id="more-title">Software &amp; writing</h2>
-    <div class="short">
-      <h3><a class="ext" href="https://seanwilliam2077.github.io/3dgs-walkthrough/">3D Gaussian Splatting Walkthrough</a></h3>
-      <p>A Chinese-language guide with interactive experiments on projection, alpha blending, and adaptive training.</p>
-    </div>
-    <div class="short">
-      <h3><a class="ext" href="https://github.com/Seanwilliam2077/video-to-hoi">Video to Human–Object Interaction</a></h3>
-      <p>For the NVIDIA Video to Data Challenge, I prepared inputs for 30 videos and built the tool that combined our team’s human and object tracks.</p>
-    </div>
-  </section>
-  <section id="background" aria-labelledby="bg-title">
-    <h2 id="bg-title">Background</h2>
-    <div class="columns">
-      <div>
-        <h3>Education</h3>
-        <div class="entry"><strong>Georgia Institute of Technology</strong><p>M.S. in Computer Science · Expected June 2027</p></div>
-        <div class="entry"><strong>Savannah College of Art and Design</strong><p>M.A. · Game development · 2025</p></div>
-        <div class="entry"><strong>South China Normal University</strong><p>Bachelor’s degree in finance · 2023</p></div>
-      </div>
-      <div>
-        <h3>Experience</h3>
-        <div class="entry"><strong>Georgia Tech</strong><p>Computer graphics research · May 2026 – present</p></div>
-        <div class="entry"><strong>Tencent Games</strong><p>Dec 2025 – present</p><p>I now focus on applied research after working on neural rendering and procedural content generation.</p></div>
-        <div class="entry"><strong>Seasun Games (Kingsoft)</strong><p>Technical artist · Jul – Dec 2023</p></div>
-      </div>
-    </div>
-  </section>
-</main>
-<footer><span>© 2027 Zijun Xiao</span><a href="mailto:zxiao316@gatech.edu">Email</a><a href="Zijun-Xiao-Academic-CV.pdf" download>Download CV (PDF)</a><a href="#top">Back to top ↑</a></footer>
+      </article>
+    </section>
+  </main>
+
+  <footer>Layout inspired by <a href="https://bchao1.github.io/">Brian Chao</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</footer>
 </body>
 </html>
