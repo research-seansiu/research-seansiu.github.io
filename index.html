@@ -7,7 +7,7 @@
   <meta name="author" content="Zijun Xiao">
   <meta name="description" content="Zijun Xiao is a computer science master’s student at Georgia Tech working on computer graphics, 3D reconstruction and physical simulation.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="page.js?v=2" defer></script>
 </head>
 <body>
@@ -15,9 +15,9 @@
     <header class="profile">
       <div class="bio">
         <h1>Zijun Xiao</h1>
-        <p>I’m a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a>, where I study computer graphics and physical simulation. I also work on applied research at Tencent Games.</p>
+        <p>I’m a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a>, where I study computer graphics and physical simulation. I also work as a technical artist and applied scientist at Tencent.</p>
         <p>I’m interested in how to turn a 3D reconstruction into a scene you can walk through, edit, and simulate. I’m currently exploring whether one set of particles can support both fluid simulation and real-time rendering in scenes represented by 3D Gaussians.</p>
-        <p>I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a>, <a href="https://seanwilliam2077.github.io/AI-PCG-Scene/">reconstruct editable rooms from a single image</a>, and <a href="https://github.com/Seanwilliam2077/3dgs-collision">add collisions to Gaussian scenes</a>. I wrote an <a href="https://seanwilliam2077.github.io/3dgs-walkthrough/">interactive guide to 3D Gaussian splatting</a> in Chinese.</p>
+        <p>I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a> and <a href="https://github.com/Seanwilliam2077/3dgs-collision">add collisions to Gaussian scenes</a>. I wrote an <a href="https://seanwilliam2077.github.io/3dgs-walkthrough/">interactive guide to 3D Gaussian splatting</a> in Chinese.</p>
         <p>Before Georgia Tech, I earned an M.A. at the Savannah College of Art and Design, where I studied game development, and a bachelor’s degree in finance at South China Normal University.</p>
         <nav class="contact" aria-label="Contact and profiles">
           <a href="mailto:zxiao316@gatech.edu">Email</a><span aria-hidden="true">/</span>
@@ -77,24 +77,6 @@
           </div>
         </article>
 
-        <article class="entry" data-topic="vision" data-selected>
-          <a class="thumbnail comparison" href="https://seanwilliam2077.github.io/AI-PCG-Scene/" aria-label="View the single-image scene reconstruction project">
-            <img src="assets/reconstruction.jpg" width="1024" height="572" alt="Reconstructed interior with desks and a central column, rendered in Blender.">
-            <img class="reference" src="assets/reference.jpg" width="1024" height="572" alt="">
-          </a>
-          <div>
-            <h3><a href="https://seanwilliam2077.github.io/AI-PCG-Scene/">AI-PCG-Scene — From a Single Image to an Editable 3D Scene</a></h3>
-            <div class="byline"><strong>Zijun Xiao</strong></div>
-            <div class="kind"><em>Research project</em>, 2026</div>
-            <p>Given one indoor image and a manually adjusted camera pose, my pipeline placed 127 actors in Unreal Engine 5. A separate Blender experiment on the same image improved the edge F-score from 0.260 to 0.650 over nine iterations.</p>
-            <div class="links">
-              <a href="https://seanwilliam2077.github.io/AI-PCG-Scene/">Project Page</a>
-              <span aria-hidden="true">|</span>
-              <a href="https://github.com/Seanwilliam2077/AI-PCG-Scene">Code</a>
-            </div>
-          </div>
-        </article>
-
         <article class="entry" data-topic="vision">
           <a class="thumbnail" href="https://github.com/Seanwilliam2077/video-to-hoi" aria-label="View Video-to-HOI on GitHub">
             <img src="assets/label-evidence.jpg" width="1000" height="826" loading="lazy" alt="Video frames used to analyze hand contact with a box.">
@@ -134,12 +116,12 @@
     <section id="industry" aria-labelledby="industry-title">
       <h2 class="section-head" id="industry-title">Industry Experience</h2>
       <article class="entry">
-        <img src="assets/tencent.png" width="256" height="256" class="company" alt="" loading="lazy">
+        <img src="assets/tencent-corporate.png" width="285" height="54" class="company tencent" alt="" loading="lazy">
         <div>
-          <h3>Applied Research</h3>
-          Tencent Games
+          <h3>Technical Artist &amp; Applied Scientist</h3>
+          Tencent
           <em class="dates">December 2025 – Present</em>
-          <p>My current focus is applied research. Previously, I worked on neural rendering and built tools for procedural scene generation in Unreal Engine as a technical artist.</p>
+          <p>I work on agentic <abbr title="procedural content generation">PCG</abbr>, <abbr title="3D Gaussian splatting">3DGS</abbr> reconstruction, and synthetic training data for world models.</p>
         </div>
       </article>
       <article class="entry">

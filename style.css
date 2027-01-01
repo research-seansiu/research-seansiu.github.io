@@ -107,10 +107,9 @@ img { display: block; max-width: 100%; height: auto; }
   aspect-ratio: 1;
 }
 .thumbnail img { width: 100%; grid-area: 1 / 1; }
-.reference { opacity: 0; }
-.comparison:is(:focus-visible, :hover) .reference { opacity: 1; }
 .links span { margin: 0 4px; color: #aaa; }
-.company { width: 65%; justify-self: center; }
+.company { width: 82%; justify-self: center; }
+#industry abbr { text-decoration: none; }
 .seasun { width: 72%; clip-path: inset(0 0 20%); }
 .dates { display: block; color: #666; margin-top: 3px; }
 #industry p { margin: 10px 0 0; }
