@@ -6,7 +6,7 @@ const showAll = document.querySelector('#show-all');
 
 function matches(entry, view) {
   if (view === 'selected') return entry.hasAttribute('data-selected');
-  return view === 'all' || entry.dataset.topic === view;
+  return view === 'all' || entry.dataset.topic === view || entry.dataset.origin === view;
 }
 
 function filterProjects(view) {

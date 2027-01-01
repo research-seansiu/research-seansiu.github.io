@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zijun Xiao</title>
   <meta name="author" content="Zijun Xiao">
-  <meta name="description" content="Zijun Xiao studies 3D reconstruction and physical simulation at Georgia Tech. Research interests include spatial intelligence and world models for physical AI.">
+  <meta name="description" content="Zijun Xiao is an Applied Scientist at Tencent and a computer science master’s student at Georgia Tech. Research areas include 3D reconstruction, simulation, and synthetic data for world models.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="page.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="page.js?v=4" defer></script>
 </head>
 <body>
   <main>
     <header class="profile">
       <div class="bio">
         <h1>Zijun Xiao</h1>
-        <p>I’m a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a> and a technical artist and applied scientist at Tencent. I’m interested in spatial intelligence and world models for physical AI.</p>
-        <p>My goal is to turn images and video into interactive 3D worlds where agents can try out actions and learn to predict their consequences. Given a video of a glass of water, can a world model predict what a robot will see as it moves around the glass and when the water will spill if the robot tilts it?</p>
-        <p>My <a href="#research">research</a> explores how to use the same 3D representation for rendering and physical simulation. I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a> and <a href="https://github.com/Seanwilliam2077/3dgs-collision">derive collision geometry from Gaussian splats</a>. At Tencent, I work on <a href="#industry-projects">procedural scene generation and synthetic video</a> for world models.</p>
+        <p>I’m an Applied Scientist at Tencent, where I work on 3D reconstruction, procedural scene generation, and <a href="#industry-projects">synthetic data for world models</a>. I’m also a master’s student in computer science at <a href="https://www.gatech.edu/">Georgia Tech</a>.</p>
+        <p>I’m interested in spatial intelligence and physical AI. My goal is to turn images and video into interactive 3D worlds where agents can learn to predict the consequences of their actions. Given a video of a glass of water, can a world model predict what a robot will see as it moves around the glass and when the water will spill if the robot tilts it?</p>
+        <p>My <a href="#research">research</a> explores how to use the same 3D representation for rendering and physical simulation. I’ve built tools to <a href="https://github.com/Seanwilliam2077/phocoscan">scan objects on an iPhone</a> and <a href="https://github.com/Seanwilliam2077/3dgs-collision">derive collision geometry from Gaussian splats</a>.</p>
         <p>Before Georgia Tech, I studied data science at UCLA and game development at SCAD. I earned my bachelor’s degree in financial mathematics from SCNU.</p>
         <nav class="contact" aria-label="Contact and profiles">
           <a href="mailto:zxiao316@gatech.edu">Email</a><span aria-hidden="true">/</span>
@@ -69,126 +69,15 @@
       </article>
     </section>
 
-    <section id="industry-projects" aria-labelledby="industry-projects-title">
-      <h2 class="section-head" id="industry-projects-title">Industry Projects</h2>
-      <article class="entry applied">
-        <div>
-          <h3>Agentic PCG</h3>
-          <em>Tencent, 2026</em>
-        </div>
-        <p>I built tools that turn natural-language instructions into editable level layouts in Unreal Engine. Designers can change placement rules and preview how a new arrangement affects the scene.</p>
-      </article>
-      <article class="entry applied">
-        <div>
-          <h3>3DGS Reconstruction</h3>
-          <em>Tencent, 2026</em>
-        </div>
-        <p>I worked on a prototype for bringing real environments into a game engine using 3D Gaussian splatting. Two challenges are capturing surfaces hidden from the initial viewpoint and keeping exposure consistent across views.</p>
-      </article>
-      <article class="entry applied">
-        <div>
-          <h3>Synthetic Video for World Models</h3>
-          <em>Tencent, 2026</em>
-        </div>
-        <p>I helped prototype a way to generate training videos by moving a virtual camera through procedural scenes. Each frame comes with its depth map and camera pose, so objects in the video can be located in 3D.</p>
-      </article>
-    </section>
-
-    <section id="other-projects" aria-labelledby="other-projects-title">
-      <div class="section-head">
-        <h2 id="other-projects-title">Other Projects</h2>
-        <div id="filters" hidden>
-          <div class="categories" role="group" aria-label="Filter other projects">
-            <button type="button" data-filter="selected">Selected</button>
-            <button type="button" data-filter="vision">3D Reconstruction</button>
-            <button type="button" data-filter="graphics">Graphics and Simulation</button>
-            <button type="button" data-filter="all">All</button>
-          </div>
-          <p class="note">Selected projects shown. <button type="button" id="show-all">See all projects</button> in 3D reconstruction, graphics, and simulation.</p>
-          <span class="sr-only" role="status"></span>
-        </div>
-      </div>
-
-      <div id="projects">
-        <article class="entry" data-topic="graphics" data-selected>
-          <a class="thumbnail" href="https://github.com/Seanwilliam2077/3dgs-collision" aria-label="View 3DGS Collision on GitHub">
-            <img src="assets/collision.svg" width="200" height="114" alt="Diagram of a character following a path over a voxel collision surface.">
-          </a>
-          <div>
-            <h3><a href="https://github.com/Seanwilliam2077/3dgs-collision">Collision Geometry for 3D Gaussian Scenes</a></h3>
-            <div class="byline"><strong>Zijun Xiao</strong></div>
-            <div class="kind"><em>Unreal Engine project</em>, 2026</div>
-            <p>I built separate collision surfaces for characters and cameras from Gaussian splats. In one aerial scene, adding the camera layer reduced camera samples inside dense splats from 14.9% to 1.0%. The camera stayed closer to the character, at 2.63 m on average versus 3.06 m before.</p>
-            <div class="links">
-              <a href="https://github.com/Seanwilliam2077/3dgs-collision/blob/main/README.md#ue-%E5%AE%9E%E6%B5%8B">Results</a>
-              <span aria-hidden="true">|</span>
-              <a href="https://github.com/Seanwilliam2077/3dgs-collision">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="entry" data-topic="vision" data-selected>
-          <a class="thumbnail" href="https://github.com/Seanwilliam2077/phocoscan" aria-label="View phocoscan on GitHub">
-            <img src="assets/phocoscan.svg" width="200" height="114" alt="Diagram of three camera views of a vase represented by Gaussian splats.">
-          </a>
-          <div>
-            <h3><a href="https://github.com/Seanwilliam2077/phocoscan">phocoscan — On-Device 3D Gaussian Splatting on iPhone</a></h3>
-            <div class="byline"><strong>Zijun Xiao</strong></div>
-            <div class="kind"><em>iOS prototype</em>, 2026</div>
-            <p>phocoscan uses ARKit camera poses to train Gaussian splats directly on an iPhone with Metal. Across 14 evaluation views of one scan, silhouette refinement reduced visible pixels outside the automatic masks by 11.75%, while subject recall fell from 97.14% to 96.90%.</p>
-            <div class="links">
-              <a href="https://github.com/Seanwilliam2077/phocoscan/blob/main/docs/ON-DEVICE-TRAINING-V6.md#paired-result">Evaluation</a>
-              <span aria-hidden="true">|</span>
-              <a href="https://github.com/Seanwilliam2077/phocoscan">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="entry" data-topic="vision">
-          <a class="thumbnail" href="https://github.com/Seanwilliam2077/video-to-hoi" aria-label="View Video-to-HOI on GitHub">
-            <img src="assets/label-evidence.jpg" width="1000" height="826" loading="lazy" alt="Video frames used to analyze hand contact with a box.">
-          </a>
-          <div>
-            <h3><a href="https://github.com/Seanwilliam2077/video-to-hoi">Reconstructing Human–Object Interactions from Monocular Video</a></h3>
-            <div class="byline"><strong>Zijun Xiao</strong> and teammates</div>
-            <div class="kind"><em>NVIDIA Video to Data Challenge, Track 1</em>, 2026</div>
-            <p>I prepared 30 videos for reconstruction and built the submission tool that combined our team’s human and object tracks, smoothing each separately over time.</p>
-            <div class="links">
-              <a href="https://seanwilliam2077.github.io/video-to-hoi/team-contact-plan.html">Contact Analysis</a>
-              <span aria-hidden="true">|</span>
-              <a href="https://github.com/Seanwilliam2077/video-to-hoi">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="entry" data-topic="graphics">
-          <a class="thumbnail" href="https://github.com/Seanwilliam2077/infinigen-web" aria-label="View Infinigen Web Studio on GitHub">
-            <img src="assets/material_bricks.png" width="512" height="512" loading="lazy" alt="A procedural brick material rendered on a torus in Infinigen.">
-          </a>
-          <div>
-            <h3><a href="https://github.com/Seanwilliam2077/infinigen-web">Infinigen Web Studio</a></h3>
-            <div class="byline"><strong>Zijun Xiao</strong></div>
-            <div class="kind"><em>Open-source software</em>, 2026</div>
-            <p>I built a local web interface for Princeton’s Infinigen. Users can generate materials, furniture, and rooms, then reproduce each result using its random seed and the corresponding command.</p>
-            <div class="links">
-              <a href="https://github.com/Seanwilliam2077/infinigen-web/blob/main/docs/room-generation-pipeline.md">Room Generation Guide</a>
-              <span aria-hidden="true">|</span>
-              <a href="https://github.com/Seanwilliam2077/infinigen-web">Code</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section id="industry" aria-labelledby="industry-title">
       <h2 class="section-head" id="industry-title">Industry Experience</h2>
       <article class="entry">
         <img src="assets/tencent-corporate.png" width="285" height="54" class="company tencent" alt="" loading="lazy">
         <div>
-          <h3>Technical Artist &amp; Applied Scientist</h3>
+          <h3>Applied Scientist</h3>
           Tencent
           <em class="dates">December 2025 – Present</em>
-          <p>I work on agentic <abbr title="procedural content generation">PCG</abbr>, <abbr title="3D Gaussian splatting">3DGS</abbr> reconstruction, and synthetic training data for world models.</p>
+          <p>I work on agentic <abbr title="procedural content generation">PCG</abbr>, <abbr title="3D Gaussian splatting">3DGS</abbr> reconstruction, and synthetic training data for world models. I previously worked as a technical artist at Tencent.</p>
         </div>
       </article>
       <article class="entry">
@@ -209,6 +98,115 @@
           <p>I worked on the backend of a data management system.</p>
         </div>
       </article>
+    </section>
+
+    <section id="industry-projects" aria-labelledby="industry-projects-title">
+      <div class="section-head">
+        <h2 id="industry-projects-title">Industry Projects</h2>
+        <div id="filters" hidden>
+          <div class="categories" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="selected">Selected</button>
+            <button type="button" data-filter="all">All</button>
+            <button type="button" data-filter="tencent">Tencent</button>
+            <button type="button" data-filter="vision">3D Reconstruction</button>
+            <button type="button" data-filter="graphics">Graphics &amp; Simulation</button>
+          </div>
+          <p class="note">Selected projects shown. <button type="button" id="show-all">See all projects</button>.</p>
+          <span class="sr-only" role="status"></span>
+        </div>
+      </div>
+
+      <div id="projects">
+        <article class="entry applied" data-origin="tencent" data-topic="graphics" data-selected>
+          <div>
+            <h3>Agentic PCG</h3>
+            <em>Tencent, 2026</em>
+          </div>
+          <p>I built tools that turn natural-language instructions into editable level layouts in Unreal Engine. Designers can change placement rules and preview how a new arrangement affects the scene.</p>
+        </article>
+        <article class="entry applied" data-origin="tencent" data-topic="vision" data-selected>
+          <div>
+            <h3>3DGS Reconstruction</h3>
+            <em>Tencent, 2026</em>
+          </div>
+          <p>I worked on a prototype for bringing real environments into a game engine using 3D Gaussian splatting. Two challenges are capturing surfaces hidden from the initial viewpoint and keeping exposure consistent across views.</p>
+        </article>
+        <article class="entry applied" data-origin="tencent" data-topic="graphics" data-selected>
+          <div>
+            <h3>Synthetic Video for World Models</h3>
+            <em>Tencent, 2026</em>
+          </div>
+          <p>I helped prototype a way to generate training videos by moving a virtual camera through procedural scenes. Each frame comes with its depth map and camera pose, so objects in the video can be located in 3D.</p>
+        </article>
+
+        <article id="other-projects" class="entry illustrated" data-topic="graphics" data-selected>
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/3dgs-collision" aria-label="View 3DGS Collision on GitHub">
+            <img src="assets/collision.svg" width="200" height="114" alt="Diagram of a character following a path over a voxel collision surface.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/3dgs-collision">Collision Geometry for 3D Gaussian Scenes</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Personal project · Unreal Engine</em>, 2026</div>
+            <p>I built separate collision surfaces for characters and cameras from Gaussian splats. In one aerial scene, adding the camera layer reduced camera samples inside dense splats from 14.9% to 1.0%. The camera stayed closer to the character, at 2.63 m on average versus 3.06 m before.</p>
+            <div class="links">
+              <a href="https://github.com/Seanwilliam2077/3dgs-collision/blob/main/README.md#ue-%E5%AE%9E%E6%B5%8B">Results</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/3dgs-collision">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry illustrated" data-topic="vision" data-selected>
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/phocoscan" aria-label="View phocoscan on GitHub">
+            <img src="assets/phocoscan.svg" width="200" height="114" alt="Diagram of three camera views of a vase represented by Gaussian splats.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/phocoscan">phocoscan — On-Device 3D Gaussian Splatting on iPhone</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Personal project · iOS prototype</em>, 2026</div>
+            <p>phocoscan uses ARKit camera poses to train Gaussian splats directly on an iPhone with Metal. Across 14 evaluation views of one scan, silhouette refinement reduced visible pixels outside the automatic masks by 11.75%, while subject recall fell from 97.14% to 96.90%.</p>
+            <div class="links">
+              <a href="https://github.com/Seanwilliam2077/phocoscan/blob/main/docs/ON-DEVICE-TRAINING-V6.md#paired-result">Evaluation</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/phocoscan">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry illustrated" data-topic="vision">
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/video-to-hoi" aria-label="View Video-to-HOI on GitHub">
+            <img src="assets/label-evidence.jpg" width="1000" height="826" loading="lazy" alt="Video frames used to analyze hand contact with a box.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/video-to-hoi">Reconstructing Human–Object Interactions from Monocular Video</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong> and teammates</div>
+            <div class="kind"><em>NVIDIA Video to Data Challenge, Track 1</em>, 2026</div>
+            <p>I prepared 30 videos for reconstruction and built the submission tool that combined our team’s human and object tracks, smoothing each separately over time.</p>
+            <div class="links">
+              <a href="https://seanwilliam2077.github.io/video-to-hoi/team-contact-plan.html">Contact Analysis</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/video-to-hoi">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry illustrated" data-topic="graphics">
+          <a class="thumbnail" href="https://github.com/Seanwilliam2077/infinigen-web" aria-label="View Infinigen Web Studio on GitHub">
+            <img src="assets/material_bricks.png" width="512" height="512" loading="lazy" alt="A procedural brick material rendered on a torus in Infinigen.">
+          </a>
+          <div>
+            <h3><a href="https://github.com/Seanwilliam2077/infinigen-web">Infinigen Web Studio</a></h3>
+            <div class="byline"><strong>Zijun Xiao</strong></div>
+            <div class="kind"><em>Personal project · Open-source software</em>, 2026</div>
+            <p>I built a local web interface for Princeton’s Infinigen. Users can generate materials, furniture, and rooms, then reproduce each result using its random seed and the corresponding command.</p>
+            <div class="links">
+              <a href="https://github.com/Seanwilliam2077/infinigen-web/blob/main/docs/room-generation-pipeline.md">Room Generation Guide</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/Seanwilliam2077/infinigen-web">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
