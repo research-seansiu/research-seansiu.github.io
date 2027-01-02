@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four points for a robot foot · Zijun Xiao</title>
+  <meta name="description" content="Follow a single contact point from heel to toe in this interactive illustration of robot balance.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='22' height='22' x='5' y='5' rx='4' transform='rotate(45 16 16)' fill='%2300836e'/%3E%3Cpath d='M10 10l6 13 6-13' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://research-seansiu.github.io/balance/">
+  <link rel="stylesheet" href="balance.css">
+  <script type="module" src="balance.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../#contact-geometry"><span aria-hidden="true">←</span> Zijun Xiao</a>
+    <a href="../#foot-demo">Compare both feet in 3D <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <h1>Four points for a robot foot</h1>
+    <p class="intro">This simulator has four contact points. All four are in use, but none is under the toe. Which one can we spare?</p>
+
+    <section aria-label="Animated contact demonstration" id="story">
+      <div class="pair">
+        <div class="map">
+          <div class="panel-title"><h2>Under the sole</h2><span id="count">4 of 4 points in use</span></div>
+          <svg id="sole" viewBox="0 0 640 350" role="img" aria-labelledby="soleTitle soleDesc">
+            <title id="soleTitle">Contact points on the underside of the foot</title>
+            <desc id="soleDesc">The heel is on the left and the toe is on the right. Points 1 and 4 merge into the virtual point V. Point 4 moves to the toe while 2 and 3 stay put.</desc>
+            <defs>
+              <linearGradient id="bevel" x1="0" y1="0" x2=".2" y2="1">
+                <stop stop-color="#d2dce9"/><stop offset=".35" stop-color="#92a5bb"/><stop offset=".7" stop-color="#b6c6d7"/><stop offset="1" stop-color="#667991"/>
+              </linearGradient>
+              <linearGradient id="rubber" x2=".2" y2="1">
+                <stop stop-color="#35475c"/><stop offset=".5" stop-color="#26394e"/><stop offset="1" stop-color="#19293c"/>
+              </linearGradient>
+              <linearGradient id="inset" x2="0" y2="1">
+                <stop stop-color="#101e30"/><stop offset="1" stop-color="#30465e"/>
+              </linearGradient>
+              <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <rect width="8" height="8" fill="#182a40"/><path d="M1 0v8" stroke="#334459" stroke-width="2"/>
+              </pattern>
+              <pattern id="ribs" width="31" height="72" patternUnits="userSpaceOnUse" patternTransform="skewX(-17)">
+                <rect x="4" y="3" width="23" height="65" rx="5" fill="#101f31"/>
+                <rect x="5" y="6" width="21" height="61" rx="4" fill="#354b61" stroke="#4b6279"/>
+              </pattern>
+              <g id="pin">
+                <circle r="8" fill="#0e192a" stroke="#53667a" stroke-width="2"/>
+                <circle r="5.4" fill="url(#bevel)"/><path d="M-3 -1.7 0 -3.5 3 -1.7 3 1.7 0 3.5 -3 1.7Z" fill="#26394a"/>
+              </g>
+              <path id="rim" d="M56 92 Q56 77 75 75 L456 38 Q481 36 494 51 L584 150 Q600 175 584 200 L494 299 Q481 314 456 312 L75 275 Q56 273 56 258Z"/>
+              <g id="tread">
+                <path d="M149 92 404 66 Q412 65 407 78 L385 127 Q382 135 369 135 L141 135 Q130 134 134 124 L143 99Z" fill="url(#ribs)" stroke="#122236" stroke-width="3"/>
+                <path d="M141 92 130 127 Q126 136 114 136 H84 Q70 136 70 124 V101 Q70 91 82 90 L132 85Z M429 63 458 60 Q473 58 480 67 L533 126 Q539 135 525 135 H413 Q400 135 407 120Z" fill="url(#grain)" stroke="#536781" stroke-width="2"/>
+                <use href="#pin" x="129" y="151"/><use href="#pin" x="402" y="151"/>
+              </g>
+              <g id="token"><circle r="27" fill="currentColor" stroke="white" stroke-width="4"/></g>
+            </defs>
+            <g class="plate">
+              <use href="#rim" fill="#17283d" transform="translate(0 6)"/>
+              <use href="#rim" fill="url(#rubber)" stroke="url(#bevel)" stroke-width="8"/>
+              <use href="#tread"/>
+              <use href="#tread" transform="translate(0 350) scale(1 -1)"/>
+              <path d="M178 144H357L384 175 357 206H178L151 175Z" fill="url(#inset)" stroke="#51647a" stroke-width="2"/>
+              <path d="M186 152H351L371 175 351 198H186L164 175Z" fill="url(#grain)"/>
+              <path d="M415 144H529L550 175 529 206H415L436 175Z" fill="url(#grain)" stroke="#51647a" stroke-width="2"/>
+              <path d="M79 151H103L113 175 103 199H79L69 175Z" fill="#102035"/>
+              <path d="M462 62V288" stroke="#b7cde6" stroke-width="2" stroke-dasharray="5 7" opacity=".4"/>
+            </g>
+            <g class="ends" aria-hidden="true"><text x="87" y="326">HEEL</text><text x="560" y="326">TOE</text></g>
+            <g id="ghost" opacity="0">
+              <path d="M88 99V251" stroke="#8aeedb" stroke-width="3" stroke-dasharray="5 5"/>
+              <circle cx="88" cy="99" r="12"/><circle cx="88" cy="251" r="12"/>
+            </g>
+            <g id="inward" opacity="0" stroke="#a1ffed" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M78 145l10 10 10 -10M78 205l10 -10 10 10"/>
+            </g>
+            <g id="empty">
+              <circle r="34" cx="562" cy="175" fill="#fe6837" opacity=".21"/>
+              <circle r="26" cx="562" cy="175" fill="none" stroke="#ffad69" stroke-dasharray="6 5" stroke-width="4"/>
+              <path d="M553 175h18M562 166v18" stroke="#ffbc7d" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <path id="route" fill="none" stroke="#d7c7ff" stroke-dasharray="5 9" stroke-linecap="round" stroke-width="4"/>
+            <g class="shares" opacity="0" id="halves">
+              <g id="upper-share"><rect/><text>25%</text></g>
+              <g id="lower-share"><rect/><text>25%</text></g>
+            </g>
+            <g class="shares" opacity="0" id="total">
+              <path d="M112 151L150 109" stroke="#73e0cb" stroke-width="3"/>
+              <g transform="translate(178 108)"><rect/><text>50%</text></g>
+            </g>
+            <g class="markers">
+              <g transform="translate(466 65)" id="two"><use href="#token"/><text>2</text></g>
+              <g transform="translate(466 285)" id="three"><use href="#token"/><text>3</text></g>
+              <g transform="translate(88 99)" id="one"><use href="#token"/><text>1</text></g>
+              <g id="virtual" transform="translate(88 175)" opacity="0">
+                <rect width="50" height="50" x="-25" y="-25" transform="rotate(45)" rx="9" fill="#00836e" stroke="white" stroke-width="4"/>
+                <text>V</text>
+              </g>
+              <g id="four" transform="translate(88 251)">
+                <circle r="27" fill="#7b42d6" stroke="white" stroke-width="4"/><text>4</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="model">
+          <div class="panel-title"><h2>Robot foot</h2><span id="result">Heel lifts</span></div>
+          <canvas id="robot" aria-label="3D robot foot. The orange arrow shows the weight. Drag or use arrow keys to rotate. Press Home to reset." tabindex="0" hidden></canvas>
+          <svg id="side" viewBox="0 0 320 214" aria-label="Side view of the foot and the downward push" role="img">
+            <g fill="#1768c6" id="rests">
+              <path transform="translate(38 169)" d="M0 0l-12 24h24z"/>
+              <path transform="translate(226 169)" d="M0 0l-12 24h24z"/>
+              <path transform="translate(236 169)" d="M0 0l-12 24h24z"/>
+              <path transform="translate(46 169)" d="M0 0l-12 24h24z"/>
+            </g>
+            <rect id="bar" x="30" y="148" width="264" height="21" rx="6" fill="#233951" transform="rotate(11 231 169)"/>
+            <path id="push" d="M-4 -62H4V-18H12L0 0 -12 -18H-4Z" transform="translate(270 145)" fill="#ee5916"/>
+          </svg>
+          <button type="button" id="reset" hidden>Reset view</button>
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <button id="play" type="button" aria-label="Play animation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="start" d="M6 3L21 12 6 21Z"/><path class="pause" d="M5 3h5v18H5zm9 0h5v18h-5Z"/>
+            <path class="replay" d="M4 11a8 8 0 1 1 1 5M4 4v7h7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <input type="range" id="time" min="0" max="1600" step="1" value="0" aria-label="Animation timeline">
+        <output id="clock" for="time">0:00 / 0:16</output>
+      </div>
+      <div class="chapters" aria-label="Jump to a step" role="group" hidden>
+        <button type="button" data-step="0" aria-pressed="true">Before</button>
+        <button type="button" data-step="1" aria-pressed="false">Merge 1 + 4</button>
+        <button type="button" data-step="2" aria-pressed="false">Move 4</button>
+        <button type="button" data-step="3" aria-pressed="false">After</button>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <h2 id="headline">No point is left for the toe.</h2>
+        <p id="copy">The push passes the front pair. The model tips because it has no way to push back under the toe.</p>
+      </div>
+    </section>
+    <section class="note">
+      <h2>Why not just move point 4?</h2>
+      <p>That would leave point 1 alone on one side of the heel. Press straight down at the center of the heel and the model would roll sideways. A virtual point halfway between 1 and 4 keeps the support centered. It represents two equal pushes with one, leaving point 4 free for the toe.</p>
+      <p>Only the simulated contacts change. The real sole stays the same. This example assumes a centered vertical load on flat ground and exaggerates the tilt. Unequal heel forces would shift the combined push away from the midpoint.</p>
+    </section>
+  </main>
+  <footer>
+    <span>Explore further</span>
+    <a href="https://phet.colorado.edu/en/simulations/balancing-act" target="_blank" rel="noopener noreferrer">PhET · Balancing Act ↗</a>
+    <a href="https://scaron.info/robotics/support-polygon.html" target="_blank" rel="noopener noreferrer">Robot support polygons ↗</a>
+  </footer>
+</body>
+</html>

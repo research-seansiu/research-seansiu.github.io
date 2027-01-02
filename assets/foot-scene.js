@@ -284,6 +284,7 @@ function makeTicks() {
 function supports(scene) {
   const blue=flat(0x1169d5), mint=flat(0x008574), pale=flat(0xffffff);
   const orange=flat(0xf4591d);
+  const violet=flat(0x7b42d6);
   const seats=[0,1,2,3].map(()=>{
     const group=new T.Group();scene.add(group);
     const base=disc(group,blue,0,2,0,12,4);
@@ -291,9 +292,14 @@ function supports(scene) {
     const glass=disc(group,flat(0x146cd3,.12),0,lift/2,0,9,lift-6);
     const cap=part(group,new T.SphereGeometry(5.2,32,16),blue,0,lift-5.2,0);
     const up=makeArrow(group,blue),combined=makeArrow(group,mint);
-    return ([x,z],share,virtual)=>{
+    // A reassigned marker travels without touching or loading the sole.
+    const floating=part(group,new T.TorusGeometry(9,2.2,10,36),violet,0,13,0);
+    floating.rotation.x=PI/2;
+    return ([x,z],share,virtual,tracked,inTransit)=>{
       group.position.set(x,0,z);
-      const mat=virtual?mint:blue;
+      floating.visible=inTransit;
+      base.visible=rim.visible=cap.visible=glass.visible=!inTransit;
+      const mat=virtual?mint:tracked?violet:blue;
       base.material=cap.material=mat;
       glass.material.color.copy(mat.color);
       rim.scale.x=rim.scale.z=1-share*.28;
@@ -315,7 +321,8 @@ function supports(scene) {
   down.depthTest=down.depthWrite=false;
   const press=makeArrow(scene,down);
   return (state,board)=>{
-    state.sites.forEach((point,i)=>seats[i](point,state.shares[i],state.includeToe&&i===0));
+    state.sites.forEach((point,i)=>seats[i](point,state.shares[i],state.includeToe&&i===0,
+      state.tracked===i,state.inTransit===i));
     const {x,tilt}=state;
     gap.visible=tilt>0;
     const heightGap=(pivot+44)*Math.sin(tilt);
