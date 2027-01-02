@@ -8,7 +8,7 @@
   <meta name="description" content="Zijun Xiao is an Applied Scientist at Tencent and a computer science master’s student at Georgia Tech. Research areas include 3D reconstruction, simulation, and synthetic data for world models.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
   <link rel="stylesheet" href="style.css?v=12">
-  <script src="page.js?v=7" defer></script>
+  <script src="page.js?v=8" defer></script>
 </head>
 <body>
   <main>
@@ -88,6 +88,25 @@
                 <small>Scene reconstructed from <a href="https://roboimagedata.compute.dtu.dk/?page_id=36">DTU scan 63</a> (Jensen et al., CVPR 2014).</small>
               </div>
             </details>
+          </div>
+        </div>
+      </article>
+      <article class="entry study" id="contact-geometry">
+        <canvas id="foot" class="sketch" width="640" height="480" role="img" aria-label="Top view of a robot foot with four support points and a load shifting toward the toe."></canvas>
+        <div>
+          <h3>Simplifying contact geometry for robot simulation</h3>
+          <div class="kind"><em>Ongoing research</em></div>
+          <p>A simulated robot hand can touch a surface at the right height but press in the wrong place, changing the torque on the wrist. I study when a simulator can use fewer contact points by choosing between two sets based on the initial approach angle. I test whether that choice preserves both first contact and the force’s line of action as the hand turns.</p>
+          <div class="example" hidden>
+            <button type="button" class="example-link" aria-controls="foot-note" aria-expanded="false">Compare two four-point foot models</button>
+            <div id="foot-note" class="explanation" hidden>
+              <p>In this example, a robot shifts its weight toward its toes. The dashed line shows the intended path of the center of pressure. Can four fixed points support a vertical load along the whole path?</p>
+              <div class="choices" role="group" aria-label="Choose four support points">
+                <button type="button" data-foot="corners" aria-pressed="true">Four corners</button>
+                <button type="button" data-foot="virtual" aria-pressed="false">Three corners + a virtual point</button>
+              </div>
+              <p id="foot-result" role="status"></p>
+            </div>
           </div>
         </div>
       </article>
