@@ -91,76 +91,6 @@ function connectChoices(box, render) {
   render(box.querySelector('.choices button[aria-pressed="true"]').dataset);
 }
 
-function footSketch() {
-  const {context: ctx, canvas, box} = prepareSketch('foot');
-  const result = document.getElementById('foot-result');
-  const sole = [[8,39], [19,29], [83,13], [111,14], [145,28],
-    [151,65], [125,84], [86,88], [21,74], [8,64]];
-  const path = [[32,51], [125,29], [139,59]];
-
-  function polygon(vertices, fill, stroke) {
-    ctx.beginPath();
-    for (const point of vertices) ctx.lineTo(...point);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  }
-
-  connectChoices(box, ({foot}) => {
-    const virtual = foot === 'virtual';
-    const sites = virtual ? [path[0], sole[3], sole[4], sole[5]]
-      : [sole[0], sole[3], sole[4], sole[9]];
-    // The hull is convex, so checking the waypoints covers every straight segment.
-    const covered = path.every(([x, y]) => sites.every(([a, b], i) => {
-      const [c, d] = sites[(i + 1) % sites.length];
-      return (c - a) * (y - b) >= (d - b) * (x - a);
-    }));
-    const accent = covered ? '#047568' : '#b44d1d';
-    ctx.clearRect(0, 0, 160, 120);
-    ctx.lineWidth = 1.25;
-    polygon(sole, '#f2f6f9', '#90a6b9');
-    polygon(sites, '#cde6fb', '#176bad');
-    ctx.save();
-    ctx.lineWidth = 1.8;
-    ctx.setLineDash([4, 2.5]);
-    ctx.beginPath();
-    for (const point of path) ctx.lineTo(...point);
-    ctx.strokeStyle = '#203e56';
-    ctx.stroke();
-    ctx.restore();
-    for (const site of sites) {
-      const [x, y] = site;
-      if (site === path[0]) {
-        polygon([[x,y-5], [x+5,y], [x,y+5], [x-5,y]], '#047568', 'white');
-      } else {
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, 2 * Math.PI);
-        ctx.fillStyle = '#176bad';
-        ctx.fill();
-        ctx.strokeStyle = 'white';
-        ctx.stroke();
-      }
-    }
-    ctx.beginPath();
-    ctx.arc(...path[2], 4.5, 0, 2 * Math.PI);
-    ctx.fillStyle = 'white';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = accent;
-    ctx.stroke();
-    ctx.fillStyle = accent;
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 11px Arial, sans-serif';
-    ctx.fillText(covered ? 'Full path supported' : 'Target out of reach', 80, 108);
-    result.textContent = covered
-      ? 'The diamond represents the combined push of several contacts. That leaves three points around the toe, so the shaded region covers the whole path. This model preserves the net force and torque but cannot recover local pressure.'
-      : 'The path leaves the shaded region near the toe. No distribution of weight across these four corners can bring the center of pressure to the ring.';
-    canvas.setAttribute('aria-label', 'Top view of a robot foot. ' + result.textContent);
-  });
-}
-
 function flowSketch() {
   const {context: ctx, canvas, box} = prepareSketch('flow');
   // Advect a thin sheet of passive tracers in an analytic 2D vortex pair.
@@ -281,6 +211,53 @@ for (const gallery of document.querySelectorAll('#splatfire details')) {
   gallery.querySelector('.choices').hidden = false;
 }
 
-if (document.getElementById('foot')?.getContext('2d')) footSketch();
 if (document.getElementById('flow').getContext('2d')) flowSketch();
 if (document.getElementById('timing').getContext('2d')) timingSketch();
+
+// Load the 3D viewer only when requested, including direct links to the demo.
+const footDialog = document.querySelector('#foot-demo');
+let footViewer;
+const footPreview = document.querySelector('.foot-preview video');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const previewObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !footDialog.open) {
+      previewObserver.disconnect();
+      footPreview.play().catch(() => {}); // Keep the poster if autoplay is disabled.
+    }
+  }, {threshold: 0.6});
+  previewObserver.observe(footPreview);
+}
+function openFoot() {
+  if (footDialog.open) return;
+  footPreview.pause();
+  footDialog.showModal();
+  footDialog.scrollTop = 0;
+  footViewer ??= import('./assets/foot-view.js').then(module => module.setup(footDialog));
+  footViewer.then(viewer => {
+    if (footDialog.open) viewer.start();
+  }).catch(() => {
+    footDialog.querySelector('.foot-loading').textContent = 'Could not load the demo. Refresh to try again.';
+  });
+}
+for (const link of document.querySelectorAll('a[href="#foot-demo"]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openFoot();
+  });
+}
+footDialog.querySelector('#foot-close').addEventListener('click', () => footDialog.close());
+footDialog.addEventListener('click', event => {
+  if (event.target !== footDialog) return;
+  const r=footDialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)
+    footDialog.close();
+});
+footDialog.addEventListener('close', () => {
+  if (location.hash === '#foot-demo') history.replaceState(null, '', '#contact-geometry');
+});
+function checkFootLink() {
+  if (location.hash === '#foot-demo') openFoot();
+}
+window.addEventListener('hashchange', checkFootLink);
+checkFootLink();

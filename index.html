@@ -8,7 +8,8 @@
   <meta name="description" content="Zijun Xiao is an Applied Scientist at Tencent and a computer science master’s student at Georgia Tech. Research areas include 3D reconstruction, simulation, and synthetic data for world models.">
   <link rel="canonical" href="https://research-seansiu.github.io/">
   <link rel="stylesheet" href="style.css?v=12">
-  <script src="page.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/foot.css">
+  <script src="page.js?v=9" defer></script>
 </head>
 <body>
   <main>
@@ -92,22 +93,17 @@
         </div>
       </article>
       <article class="entry study" id="contact-geometry">
-        <canvas id="foot" class="sketch" width="640" height="480" role="img" aria-label="Top view of a robot foot with four support points and a load shifting toward the toe."></canvas>
+        <a class="sketch foot-preview" href="#foot-demo" aria-haspopup="dialog" aria-label="Open the interactive 3D robot foot">
+          <video width="448" height="392" muted playsinline preload="none" poster="assets/foot-preview.webp" aria-hidden="true">
+            <source src="assets/foot-preview.mp4" type="video/mp4">
+          </video>
+          <span aria-hidden="true">▶</span>
+        </a>
         <div>
           <h3>Simplifying contact geometry for robot simulation</h3>
           <div class="kind"><em>Ongoing research</em></div>
           <p>A simulated robot hand can touch a surface at the right height but press in the wrong place, changing the torque on the wrist. I study when a simulator can use fewer contact points by choosing between two sets based on the initial approach angle. I test whether that choice preserves both first contact and the force’s line of action as the hand turns.</p>
-          <div class="example" hidden>
-            <button type="button" class="example-link" aria-controls="foot-note" aria-expanded="false">Compare two four-point foot models</button>
-            <div id="foot-note" class="explanation" hidden>
-              <p>In this example, a robot shifts its weight toward its toes. The dashed line shows the intended path of the center of pressure. Can four fixed points support a vertical load along the whole path?</p>
-              <div class="choices" role="group" aria-label="Choose four support points">
-                <button type="button" data-foot="corners" aria-pressed="true">Four corners</button>
-                <button type="button" data-foot="virtual" aria-pressed="false">Three corners + a virtual point</button>
-              </div>
-              <p id="foot-result" role="status"></p>
-            </div>
-          </div>
+          <div class="example"><a href="#foot-demo" aria-haspopup="dialog">Try a 3D load transfer on a robot foot <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
       <article class="entry study">
@@ -320,5 +316,72 @@
   </main>
 
   <footer>Layout inspired by <a href="https://bchao1.github.io/">Brian Chao</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</footer>
+  <dialog id="foot-demo" aria-labelledby="foot-heading">
+    <header class="foot-head">
+      <h2 id="foot-heading">Robot foot under load</h2>
+      <div class="foot-models" role="group" aria-label="Four support points">
+        <button type="button" data-foot="corners" aria-pressed="true">Four corners</button>
+        <button type="button" data-foot="virtual" aria-pressed="false">With a virtual point</button>
+      </div>
+      <button type="button" id="foot-close" aria-label="Close 3D demo" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
+      </button>
+    </header>
+    <div class="foot-layout">
+      <div class="foot-stage">
+        <canvas id="foot-3d" tabindex="0" aria-label="Exploded view of the robot foot. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+        <div class="foot-key"><span>↓</span> 400 N load <span>↑</span> Support forces</div>
+        <div class="foot-camera" role="group" aria-label="Camera">
+          <button type="button" id="foot-hide" aria-pressed="false" title="Isolate forces">Hide foot</button>
+          <button type="button" id="foot-out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" id="foot-in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" id="foot-reset" aria-label="Reset camera" title="Reset camera">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7.3 7.3 0 1 1 1.5 7"/></svg>
+          </button>
+        </div>
+        <span class="foot-hint">Drag to rotate</span>
+        <p class="foot-loading">Loading the 3D view…</p>
+      </div>
+      <div class="foot-transport" role="group" aria-label="Load transfer">
+        <button type="button" id="foot-play" aria-label="Play">
+          <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 3.4 17 10 5 16.6Z"/><path class="pause" d="M4.8 4H8v12H4.8zM12 4h3.2v12H12z"/></svg>
+        </button>
+        <div>
+          <input type="range" id="foot-scrub" min="0" max="1000" value="0" aria-label="Position along load path">
+          <div class="foot-jumps">
+            <button type="button" data-jump="0">Ankle</button>
+            <button type="button" data-jump="500">Left edge</button>
+            <button type="button" data-jump="780">Tip</button>
+            <button type="button" data-jump="1000">Right edge</button>
+          </div>
+        </div>
+      </div>
+      <aside class="foot-data" aria-label="Load measurements">
+        <section>
+          <h3>Center of pressure</h3>
+          <canvas id="foot-map" width="800" height="400" role="img" aria-label="Top view. The shaded area contains all reachable pressure centers."></canvas>
+          <div class="foot-legend"><span>Target</span><span>Achieved</span></div>
+        </section>
+        <section class="foot-measures">
+          <div>Position error<strong id="foot-error"></strong></div>
+          <div>Torque error<strong id="foot-torque"></strong></div>
+        </section>
+        <section class="foot-split">
+          <h3>Support forces</h3>
+          <div id="foot-bars"></div>
+        </section>
+      </aside>
+    </div>
+    <footer class="foot-caption">
+      <button id="foot-compare" type="button">Replay both</button>
+      <div id="foot-status" role="status"></div>
+      <p id="foot-explain"></p>
+      <details>
+        <summary>Why can’t four corners cover the whole path?</summary>
+        <p>In this flat-foot example, the five corners are the available physical contacts. To reach the middle of both toe edges, the model needs all three toe corners. Either heel corner alone leaves the starting point outside the support area. A virtual point at the ankle represents a combination of forces across the sole, freeing the other three slots for the toe.</p>
+        <p>This example tests how closely a flat sole can reproduce the torque of a vertical load. Arrow lengths show one possible distribution of force. The exploded view separates the foot from the support plane for clarity. The ankle motion illustrates the weight shift. The virtual point preserves overall force and torque. It cannot predict local pressure, slip or walking stability.</p>
+      </details>
+    </footer>
+  </dialog>
 </body>
 </html>
