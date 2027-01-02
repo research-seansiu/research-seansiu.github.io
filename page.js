@@ -232,7 +232,7 @@ function openFoot() {
   footPreview.pause();
   footDialog.showModal();
   footDialog.scrollTop = 0;
-  footViewer ??= import('./assets/foot-view.js').then(module => module.setup(footDialog));
+  footViewer ??= import('./assets/foot-view.js?v=2').then(module => module.setup(footDialog));
   footViewer.then(viewer => {
     if (footDialog.open) viewer.start();
   }).catch(() => {

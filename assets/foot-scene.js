@@ -1,9 +1,10 @@
 // Original teaching model. One scene unit is a millimeter. +x points to the toe.
 import * as T from './vendor/three.module.min.js';
-import {sole, pathAt} from './foot-load.js';
+import {sole} from './foot-load.js?v=2';
 
 const Y = new T.Vector3(0, 1, 0);
-const lift = 68;
+const lift = 46;
+const pivot = sole[1][0];
 const PI = Math.PI;
 
 function finish(color, metalness = .28, roughness = .39) {
@@ -165,10 +166,11 @@ function robot(scene) {
   disc(base,graphite,-42,36,0,10,27,'z');
   const upper=new T.Vector3(-17,58,0);
   disc(shin,steel,...upper.toArray(),9,33,'z');
-  return ([x,z],isolate)=>{
-    base.visible=!isolate;
-    shin.rotation.z=.07-.47*x/185;
-    shin.rotation.x=z/300;
+  return (state, hidden)=>{
+    base.visible=!hidden;
+    if (hidden) return;
+    balance(base, state.tilt);
+    shin.rotation.z=.035-.38*state.x/185;
     const arm=upper.clone().applyQuaternion(shin.quaternion).add(shin.position).sub(lower);
     rod.scale.y=arm.length();
     const dir=arm.clone().normalize();
@@ -208,19 +210,10 @@ function ground(scene) {
   floor.rotation.x=-PI/2;
 }
 
-function polygonLayer(parent,pts,y,color,alpha){
-  const s=new T.Shape();
-  pts.forEach(([x,z],i)=> i?s.lineTo(x,-z):s.moveTo(x,-z));
-  s.closePath();
-  const face=part(parent,new T.ShapeGeometry(s),flat(color,alpha),0,y,0);
-  face.rotation.x=-PI/2;
-  face.renderOrder=Math.round(10*y);
-}
-
 function makeArrow(scene,material) {
   const g=new T.Group();scene.add(g);
-  const shaft=disc(g,material,0,0,0,2.4,1);
-  const tip=part(g,new T.CylinderGeometry(0,6.8,1,32),material);
+  const shaft=disc(g,material,0,0,0,3.1,1);
+  const tip=part(g,new T.CylinderGeometry(0,8.2,1,32),material);
   return (x,y,z,height,down=false)=>{
     g.visible=height>.18;
     if (down) g.renderOrder=40;
@@ -236,73 +229,105 @@ function makeArrow(scene,material) {
   };
 }
 
-function forces(scene) {
-  const blue=flat(0x106bd2), aqua=flat(0x00866e), white=flat(0xffffff);
-  const orange=flat(0xfa672c);
-  // Keep the applied-load glyph readable when the line passes through the ankle.
-  const applied=orange.clone();
-  applied.depthTest=applied.depthWrite=false;
-  applied.transparent=true;
-  const midnight=flat(0x172c43);
-  const weights=[0,1,2,3].map(i=>{
-    const dot=new T.Group();scene.add(dot);
-    const circle=disc(dot,blue,0,3,0,6,3);
-    const outer=disc(dot,white,0,1,0,7.7,1.3);
-    const diamond=block(dot,aqua,0,3,0,12,3.5,12,.7);
-    diamond.rotation.y=PI/4;
-    const halo=disc(dot,flat(0x147bf5,.17),0,1.95,0,1,.25);
-    const arrow=makeArrow(dot,blue), other=i===0 ? makeArrow(dot,aqua) : null;
-    return ([x,z],load,v)=>{
-      dot.position.set(x,0,z);
-      const special=v&&i===0;
-      circle.visible=!special;diamond.visible=special;
-      outer.scale.setScalar(special?1.18:1);
-      halo.scale.x=halo.scale.z=9+load/23;
-      halo.material.color.copy(special?aqua.color:blue.color);
-      arrow(0,4,0,special?0:load/400*59);
-      if(other)other(0,4,0,special?load/400*59:0);
+// Rotate about the line joining the front pair. The toe is on the far
+// side of the pivot, so the rear rises while the toe moves down.
+function balance(group,angle) {
+  group.rotation.z=-angle;
+  group.position.set(pivot*(1-Math.cos(angle)),lift+pivot*Math.sin(angle),0);
+}
+
+function ruler(scene) {
+  const body = new T.Group();
+  scene.add(body);
+  const ink=finish(0x66401f,.02,.65);
+  const brass=finish(0xffb73b,.16,.38);
+  const stripe=finish(0xffda77,.05,.55);
+  const red=finish(0xff581d,.29,.28);
+  block(body,brass,66,7,0,263,14,122,3);
+  block(body,stripe,66,14,0,259,1.2,117,1);
+  const ticks = new T.CanvasTexture(makeTicks());
+  ticks.colorSpace=T.SRGBColorSpace;
+  const face=part(body,new T.PlaneGeometry(256,112),
+    new T.MeshBasicMaterial({map:ticks,transparent:true,toneMapped:false}),66,14.8,0);
+  face.rotation.x=-PI/2;
+  const weight=new T.Group();body.add(weight);
+  disc(weight,ink,0,16,0,15,2);
+  disc(weight,red,0,20,0,17,6);
+  disc(weight,red,0,33,0,15.5,20);
+  disc(weight,brass,0,38,0,15.9,2);
+  disc(weight,red,0,44,0,12,3);
+  disc(weight,red,0,49,0,7,9);
+  disc(weight,red,0,54,0,10,4);
+  return (state, visible) => {
+    body.visible=visible;
+    if (!visible) return;
+    balance(body,state.tilt);
+    weight.position.x=state.x;
+  };
+}
+
+function makeTicks() {
+  const c=document.createElement('canvas');
+  c.width=1024;c.height=448;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#74471b';
+  for(let i=0;i<=50;i++) {
+    const h=i%5===0?78:36;
+    ctx.fillRect(10+20*i,0,5,h);
+    ctx.fillRect(10+20*i,448-h,5,h);
+  }
+  return c;
+}
+
+// Blue markers are the simulated supports. The green one stands for a
+// pair. The lengths of the vertical arrows follow the shared load.
+function supports(scene) {
+  const blue=flat(0x1169d5), mint=flat(0x008574), pale=flat(0xffffff);
+  const orange=flat(0xf4591d);
+  const seats=[0,1,2,3].map(()=>{
+    const group=new T.Group();scene.add(group);
+    const base=disc(group,blue,0,2,0,12,4);
+    const rim=disc(group,pale,0,4.2,0,10,.7);
+    const glass=disc(group,flat(0x146cd3,.12),0,lift/2,0,9,lift-6);
+    const cap=part(group,new T.SphereGeometry(5.2,32,16),blue,0,lift-5.2,0);
+    const up=makeArrow(group,blue),combined=makeArrow(group,mint);
+    return ([x,z],share,virtual)=>{
+      group.position.set(x,0,z);
+      const mat=virtual?mint:blue;
+      base.material=cap.material=mat;
+      glass.material.color.copy(mat.color);
+      rim.scale.x=rim.scale.z=1-share*.28;
+      const size=share>0 ? 33*Math.sqrt(share) : 0;
+      up(0,5,0,virtual?0:size);
+      combined(0,5,0,virtual?size:0);
     };
   });
-  const region=[false,true].map(v=>{
-    const g=new T.Group();scene.add(g);
-    const sites=v?[[0,0],sole[1],sole[2],sole[3]]:[sole[0],sole[1],sole[3],sole[4]];
-    polygonLayer(g,sites,.3,v?0x08b69c:0x258bfc,.28);
-    for(let i=0;i<4;i++){
-      const [a,b]=sites[i], [x,z]=sites[(i+1)%4];
-      strut(g,v?aqua:blue,[a,.9,b],[x,.9,z],.95);
-    }
-    return g;
-  });
-  polygonLayer(scene,sole,0,0xf8fbff,.76);
-  for(let i=0;i<sole.length;i++){
-    const [a,b]=sole[i], [x,z]=sole[(i+1)%sole.length];
-    strut(scene,flat(0x879eb3),[a,.3,b],[x,.3,z],.6);
-  }
-  const path=[0,.5,.78,1].map(pathAt);
-  for(let i=1;i<path.length;i++){
-    const [a,b]=path[i-1],[x,z]=path[i];
-    const d=Math.hypot(x-a,z-b);
-    for(let j=0;j<d;j+=9){
-      const point=s=>[a+(x-a)*s/d,1.72,b+(z-b)*s/d];
-      strut(scene,midnight,point(j),point(Math.min(d,j+4)),.65);
-    }
-  }
-  const marker=new T.Group();scene.add(marker);
-  const ring=part(marker,new T.TorusGeometry(9,1.9,10,52),orange);
-  ring.rotation.x=PI/2;
-  const pin=disc(scene,midnight,0,6,0,4,3);
-  const edge=block(scene,orange,0,5,0,1,2.3,3.3,0);
-  const loadArrow=makeArrow(scene,applied);
-  return (state,v,isolate)=>{
-    region[0].visible=!v;region[1].visible=v;
-    const [x,z]=state.target, [a,b]=state.achieved;
-    marker.position.set(x,7,z);
-    pin.position.set(a,6,b);
-    edge.visible=state.error>.05;
-    edge.position.set((x+a)/2,5.1,z);
-    edge.scale.x=Math.max(.05,state.error);
-    weights.forEach((draw,i)=>draw(state.sites[i],state.forces[i],v));
-    loadArrow(x,isolate ? 139 : lift+112,z,60,true);
+  // A dashed line marks the initial height of the lifted heel.
+  const gap = new T.Group();scene.add(gap);
+  const dash=flat(0xe05b30,.75);
+  for (let x=-55;x<120;x+=14) strut(gap,dash,[x,lift,44],[x+7,lift,44],.85);
+  const measure=flat(0xb94d24);
+  const rise=disc(gap,measure,-44,0,50,1.15,1);
+  const cap=block(gap,measure,-44,0,50,12,2,2,.6);
+  block(gap,measure,-44,lift,50,12,2,2,.6);
+  const down=orange.clone();
+  down.transparent=true;
+  down.depthTest=down.depthWrite=false;
+  const press=makeArrow(scene,down);
+  return (state,board)=>{
+    state.sites.forEach((point,i)=>seats[i](point,state.shares[i],state.includeToe&&i===0));
+    const {x,tilt}=state;
+    gap.visible=tilt>0;
+    const heightGap=(pivot+44)*Math.sin(tilt);
+    rise.position.y=lift+heightGap/2;
+    rise.scale.y=Math.max(.01,heightGap);
+    cap.position.y=lift+heightGap;
+    const y=lift+(pivot-x)*Math.sin(tilt);
+    const height=board ? 56 : 69;
+    // Keep the applied force vertical as the schematic pose changes.
+    const offset=board ? 63 : 49;
+    press(board ? pivot+(x-pivot)*Math.cos(tilt)+Math.sin(tilt)*offset : x,
+      y+height+offset*Math.cos(tilt),0,height,true);
   };
 }
 
@@ -332,31 +357,41 @@ export function createScene(canvas) {
   rim.position.set(-200,140,-250);
   scene.add(key,key.target,rim,new T.HemisphereLight(0xf6faff,0xb1c2db,.54));
   const pose=robot(scene);
+  const plank=ruler(scene);
   ground(scene);
-  const showForces=forces(scene);
-  const view={yaw:.53, pitch:.39, zoom:1, isolate:false};
-  let ratio=1;
+  const showForces=supports(scene);
+  const view={yaw:.30, pitch:.18, zoom:1, board:false};
+  let w=0,h=0;
   function resize(){
-    const w=canvas.clientWidth,h=canvas.clientHeight;
+    w=canvas.clientWidth;h=canvas.clientHeight;
     if(!h||!w)return;
-    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.6),2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.setSize(w,h,false);
-    ratio=w/h;
   }
-  function render(state,virtual){
-    const {yaw,zoom,isolate}=view;
-    const pitch=isolate ? Math.min(view.pitch+.37,1.48) : view.pitch;
-    const size=Math.max(310/ratio,isolate ? 263 : 318)/zoom;
-    camera.left=-size*ratio/2;camera.right=-camera.left;
+  // Share a camera and renderer so both versions always show the same view.
+  function render(...states) {
+    if(!w||!h)return;
+    const {yaw,zoom,board}=view;
+    const pitch=board ? Math.min(view.pitch+.15,1.4) : view.pitch;
+    const width=w/states.length;
+    const size=Math.max(326*h/width,board?226:290)/zoom;
+    camera.left=-size*width/h/2;camera.right=-camera.left;
     camera.top=size/2;camera.bottom=-camera.top;
-    const target=new T.Vector3(61,isolate ? 50 : 108,0);
+    const target=new T.Vector3(63,board ? 78 : 114,0);
     camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
       .multiplyScalar(850).add(target);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
-    pose(state.target,isolate);
-    showForces(state,virtual,isolate);
-    renderer.render(scene,camera);
+    renderer.setScissorTest(true);
+    states.forEach((state,i)=>{
+      renderer.setViewport(i*width,0,width,h);
+      renderer.setScissor(i*width,0,width,h);
+      pose(state,board);
+      plank(state,board);
+      showForces(state,board);
+      renderer.render(scene,camera);
+    });
+    renderer.setScissorTest(false);
   }
   return {resize,render,view};
 }

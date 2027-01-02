@@ -1,196 +1,225 @@
-import { sole, pathAt, sample } from './foot-load.js';
+import {sole, sample} from './foot-load.js?v=2';
 
-function siteLetter(p) {
-  return 'ABCDE'[sole.indexOf(p)] ?? 'V';
+const ink='#19344d', blue='#1269c9', green='#00836b', orange='#f4591d';
+const pivot=sole[1][0];
+
+// A fixed overhead view shows the two layouts as the 3D camera moves.
+function drawLayouts(canvas,states,board) {
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const dot=([x,y],r,fill,stroke='white')=>{
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,2*Math.PI);
+    ctx.fillStyle=fill;
+    ctx.fill();
+    ctx.lineWidth=2;
+    ctx.strokeStyle=stroke;
+    ctx.stroke();
+  };
+  for(const [i,state] of states.entries()){
+    ctx.save();
+    ctx.translate(132+i*480,110);
+    ctx.scale(1.63,1.63);
+    ctx.lineJoin='round';
+    ctx.beginPath();
+    if (board) ctx.roundRect(-62,-59,257,118,6);
+    else {
+      for(const p of sole) ctx.lineTo(...p);
+      ctx.closePath();
+    }
+    ctx.fillStyle=board?'#fff2d1':'#ecf2f7';
+    ctx.fill();
+    ctx.lineWidth=2;
+    ctx.strokeStyle=board?'#be843f':'#a3b5c4';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-52,0);
+    ctx.lineTo(185,0);
+    ctx.lineWidth=1.5;
+    ctx.setLineDash([5,4]);
+    ctx.strokeStyle='#7d93a7';
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (state.includeToe) {
+      // Ghosts of the original pair show which two dots the diamond replaces.
+      ctx.beginPath();
+      ctx.moveTo(...sole[0]);
+      ctx.lineTo(...sole[4]);
+      ctx.strokeStyle=green;
+      ctx.lineWidth=2;
+      ctx.stroke();
+      for(const end of [sole[0],sole[4]]) dot(end,6,'white',green);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(...sole[1]);
+      ctx.lineTo(...sole[3]);
+      ctx.strokeStyle=state.tilt ? orange : blue;
+      ctx.lineWidth=2;
+      ctx.stroke();
+    }
+    state.sites.forEach(([x,y],j)=>{
+      const combined=i===1 && j===0;
+      const r=9+8*Math.sqrt(state.shares[j]);
+      if(combined) {
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(Math.PI/4);
+        ctx.fillStyle=green;
+        ctx.fillRect(-r*.82,-r*.82,r*1.64,r*1.64);
+        ctx.restore();
+      } else dot([x,y],r,blue);
+    });
+    // Keep the load mark distinct even when it coincides with a support.
+    dot([state.x,0],6,orange);
+    ctx.restore();
+  }
 }
 
-// A true top view keeps the position error visible at any camera angle.
-function drawMap(canvas, state, virtual) {
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(1,0,0,1,0,0);
+// Orthographic fallback for devices without WebGL. Keep the slider functional.
+function drawSide(canvas,states,board) {
+  const ctx=canvas.getContext('2d');
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.translate(223,200);
-  ctx.scale(2.62,2.62);
-  ctx.lineJoin = 'round';
-  const {sites, target, achieved, error} = state;
-  const blue = '#1169c3', teal = '#008272', ink = '#102b46';
-  function polygon(points, fill, stroke) {
+  for(const [i,{x,tilt,sites}] of states.entries()){
+    ctx.save();
+    ctx.translate(236+800*i,320);
+    ctx.scale(2.5,2.5);
+    ctx.fillStyle=blue;
+    for(const [sx] of sites) {
+      ctx.beginPath();
+      ctx.moveTo(sx,0);
+      ctx.lineTo(sx+10,25);
+      ctx.lineTo(sx-10,25);
+      ctx.fill();
+    }
+    ctx.save();
+    ctx.translate(pivot,0);
+    ctx.rotate(tilt);
+    ctx.translate(-pivot,0);
+    ctx.fillStyle=board?'#f9b93f':ink;
     ctx.beginPath();
-    for (const p of points) ctx.lineTo(...p);
-    ctx.closePath();
-    ctx.fillStyle = fill;
+    ctx.roundRect(-65,-18,262,18,4);
     ctx.fill();
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  }
-  function circle([x,y],radius,fill,stroke,width) {
+    ctx.restore();
+    ctx.fillStyle=orange;
+    const y=(x-pivot)*Math.sin(tilt)-23;
+    ctx.fillRect(x-3,y-49,6,36);
     ctx.beginPath();
-    ctx.arc(x,y,radius,0,Math.PI*2);
-    ctx.fillStyle = fill;
+    ctx.moveTo(x,y);
+    ctx.lineTo(x-10,y-16);
+    ctx.lineTo(x+10,y-16);
     ctx.fill();
-    ctx.lineWidth = width;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
+    ctx.restore();
   }
-  polygon(sole,error > 0 ? '#ffeadf' : '#f2f6fa','#9aacbe');
-  polygon(sites,virtual ? '#cbf0e9' : '#cee5ff',virtual ? teal : blue);
-  ctx.beginPath();
-  for (const p of [0,.5,.78,1]) ctx.lineTo(...pathAt(p));
-  ctx.setLineDash([5,4]);
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#435d78';
-  ctx.stroke();
-  ctx.setLineDash([]);
-  for (const [i,p] of sites.entries()) {
-    const [x,z]=p;
-    const color = virtual && i===0 ? teal : blue;
-    // Labels remain fixed to the diagram, independent of the 3D camera.
-    ctx.fillStyle=color;
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.font='bold 16px Arial, sans-serif';
-    ctx.fillText(siteLetter(p),x === 137 ? x : x + (x>137 ? 20 : -19),
-      x === 137 ? z + Math.sign(z)*13 : z);
-    if (state.forces[i]>0) circle(p,6+state.forces[i]/22,color+'27','transparent',1);
-    if (virtual && i===0) polygon([[0,-9],[9,0],[0,9],[-9,0]],teal,'#fff');
-    else circle(p,5.6,blue,'white',1.5);
-  }
-  if (error>0) {
-    ctx.beginPath();
-    ctx.moveTo(...achieved);
-    ctx.lineTo(...target);
-    ctx.strokeStyle = '#ee642e';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-  }
-  circle(target,8,'white','#ee642e',3.2);
-  circle(achieved,4.3,ink,'white',1);
 }
 
 export async function setup(dialog) {
-  const el = id => dialog.querySelector('#foot-'+id);
-  const canvas = el('3d');
-  const slider = el('scrub');
-  const modes = dialog.querySelectorAll('button[data-foot]');
-  const play = el('play');
-  const loading = dialog.querySelector('.foot-loading');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const bars = Array.from({length:4}, () => {
-    const row = document.createElement('div');
-    row.append(document.createElement('span'),document.createElement('i'),document.createElement('b'));
-    el('bars').append(row);
-    return row;
-  });
-  let scene, progress=0, virtual=false, frame=0;
-  let state=sample(0);
-  const label = (elem, str) => {
-    if(elem.textContent !== str) elem.textContent = str;
-  };
+  const el=id=>dialog.querySelector('#foot-'+id);
+  const slider=el('scrub'), play=el('play'), canvas=el('3d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const loading=dialog.querySelector('.foot-loading');
+  const modes=dialog.querySelectorAll('[data-object]');
+  let scene, frame=0, progress=0, board=false, states, initial;
   function render() {
-    scene?.render(state,virtual);
+    if (scene) scene.render(...states);
+    else drawSide(el('side'),states,board);
   }
-  function update() {
-    state=sample(progress,virtual);
-    const missed = state.error > 1e-6;
-    const names = virtual ? ['Virtual','Left toe','Tip','Right toe'] :
-      ['Left heel','Left toe','Right toe','Right heel'];
-    const units = state.forces.map(Math.round);
-    // Display a consistent 400 N even when individual values round up or down.
-    const max = units.indexOf(Math.max(...units));
-    units[max] += 400 - units.reduce((a,b)=>a+b,0);
-    bars.forEach((row,i)=>{
-      row.classList.toggle('virtual',virtual && i===0);
-      const site = siteLetter(state.sites[i]);
-      if (row.firstChild.dataset.site !== site) row.firstChild.dataset.site = site;
-      label(row.firstChild,names[i]);
-      label(row.lastChild,units[i]+' N');
-      row.style.setProperty('--share',(state.forces[i]/4)+'%');
-    });
-    slider.value = Math.round(progress*1000);
-    const mm=state.error.toFixed(1)+' mm';
-    const torque=state.torque.toFixed(1)+' N·m';
-    label(el('error'),mm);
-    label(el('torque'),torque);
-    slider.setAttribute('aria-valuetext',Math.round(progress*100)+'% of the transfer, '+mm+' position error, '+torque+' torque error');
-    dialog.classList.toggle('missed',missed);
-    label(el('status'),virtual ? 'The virtual point frees a slot for the tip' :
-      missed ? 'The front edge limits the torque' : 'The target is inside the support area');
-    label(el('explain'),virtual ?
-      'The green diamond represents a force shared across the sole. With one point at the ankle and three along the toe, the dark dot can follow the orange ring all the way around the tip.' :
-      missed ? 'The toe points now carry all 400 N. To move the center of pressure past the blue edge, the heels would have to pull down. The ground can only push up.' :
-      'The four blue points share a 400 N load. The orange ring is the requested center of pressure. The dark dot can only follow it inside the shaded area. Watch what happens at the tip.');
-    drawMap(el('map'),state,virtual);
+  function label(id,text){
+    const node=el(id);
+    if(node.textContent!==text) node.textContent=text;
+  }
+  function update(){
+    states=[sample(progress,false),sample(progress,true)];
+    const tips=states[0].tilt>0;
+    const part=board?'left end':'heel';
+    const place=board?'right end':'toe';
+    dialog.classList.toggle('missed',tips);
+    slider.value=Math.round(progress*1000);
+    slider.setAttribute('aria-valuetext',Math.round(100*progress)+'% toward the '+place);
+    label('result',tips ? (board?'Left end lifts':'Heel lifts') : 'Flat');
+    label('status',tips ? 'Same push. Only the left model tips.' : 'Both models can stay flat.');
+    label('explain',tips ?
+      'On the left, the weight passes the last support, so the '+part+' lifts. On the right, the green diamond stands for two equal pushes at the back. That frees one point to support the '+place+'.' :
+      'Move the weight toward the '+place+'. The orange arrow shows where it presses down. The blue dots grow as they push back harder. Can they keep up with the arrow?');
+    drawLayouts(el('map'),states,board);
     render();
   }
   function setPlay(playing) {
     play.classList.toggle('playing',playing);
     play.setAttribute('aria-label',playing ? 'Pause' : progress>=1 ? 'Replay' : 'Play');
-    play.title = play.getAttribute('aria-label');
+    play.title=play.getAttribute('aria-label');
   }
-  function pause() {
+  function pause(){
     cancelAnimationFrame(frame);
     frame=0;
     setPlay(false);
   }
-  function selectModel(value) {
-    virtual=value;
-    for (const b of modes) b.setAttribute('aria-pressed',String((b.dataset.foot==='virtual')===virtual));
-  }
-  function animate(compare=false) {
-    if (compare || progress>=1) progress=0;
-    if (compare) selectModel(false);
+  function animate(){
+    if(progress>=1) progress=0;
     setPlay(true);
-    let last=performance.now(), elapsed=progress*8500;
-    function tick(now) {
+    let last=performance.now();
+    function tick(now){
       if(!dialog.open || document.hidden) return pause();
-      elapsed+=Math.max(0,Math.min(80,now-last));
+      const duration=progress<.77?4900:8100;
+      progress=Math.min(1,progress+Math.max(0,Math.min(100,now-last))/duration);
       last=now;
-      // Hold the same load on both sides of the model change.
-      const tipTime=.78*8500;
-      const hold=compare ? Math.min(4800,Math.max(0,elapsed-tipTime)) : 0;
-      const next=hold>0 && hold<4800 ? .78 : Math.min(1,(elapsed-hold)/8500);
-      const swap=compare && hold>=2600 && !virtual;
-      if (swap) selectModel(true);
-      if(next!==progress || swap) {
-        progress=next;
-        update();
-      }
-      if(progress===1) pause();
+      update();
+      if(progress>=1) pause();
       else frame=requestAnimationFrame(tick);
     }
     frame=requestAnimationFrame(tick);
   }
-  function seek(p) {
+  function seek(p){
     progress=p;
     pause();
     update();
   }
-  el('compare').onclick=()=>{pause();animate(true);};
+  function choose(isBoard){
+    board=isBoard;
+    if(scene) scene.view.board=board;
+    for(const b of modes) b.setAttribute('aria-pressed',String((b.dataset.object==='ruler')===board));
+    label('heading',board?'Why does the ruler tip?':'Why does the heel lift?');
+    label('left',board?'No end support':'No toe support');
+    label('right',board?'End supported':'Toe supported');
+    dialog.querySelector('[data-jump="0"]').textContent=board?'Left end':'Heel';
+    dialog.querySelector('[data-jump="1000"]').textContent=board?'Right end':'Toe';
+    update();
+  }
+  for(const b of modes) b.onclick=()=>choose(b.dataset.object==='ruler');
   play.onclick=()=>frame ? pause() : animate();
   slider.oninput=()=>seek(slider.valueAsNumber/1000);
   for(const b of dialog.querySelectorAll('[data-jump]')) b.onclick=()=>seek(Number(b.dataset.jump)/1000);
-  for(const b of modes) b.onclick=()=>{
-    pause();
-    selectModel(b.dataset.foot==='virtual');
-    update();
-  };
   dialog.addEventListener('close',pause);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()});
-  update();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) pause();});
+  reduced.addEventListener('change',()=>{if(reduced.matches) pause();});
+
+  const note=dialog.querySelector('details');
+  note.ontoggle=()=>{if(note.open && dialog.open) note.scrollIntoView({block:'nearest'});};
+  function fallback() {
+    pause();
+    scene=null;
+    dialog.classList.add('foot-fallback');
+    el('side').hidden=false;
+    canvas.hidden=true;
+    loading.hidden=false;
+    const clip=document.createElement('a');
+    clip.href='assets/foot-preview.mp4?v=2';
+    clip.textContent='Watch the 3D preview';
+    loading.replaceChildren('Interactive side view · ',clip);
+    update();
+  }
   try {
-    const {createScene}=await import('./foot-scene.js');
+    const {createScene}=await import('./foot-scene.js?v=2');
     scene=createScene(canvas);
     const {view}=scene;
-    const initial={...view};
+    initial={...view};
     let drag;
-    function move(x,y) {
-      view.yaw -= x;
-      view.pitch=Math.max(.08,Math.min(1.4,view.pitch+y));
+    function move(x,y){
+      view.yaw-=x;
+      view.pitch=Math.max(.06,Math.min(1.4,view.pitch+y));
       render();
     }
-    function zoom(delta) {
-      view.zoom=Math.max(.7, Math.min(1.8,view.zoom*delta));
+    function zoom(delta){
+      view.zoom=Math.max(.7,Math.min(1.8,view.zoom*delta));
       render();
     }
     canvas.onpointerdown=e=>{
@@ -198,7 +227,7 @@ export async function setup(dialog) {
       drag=e;
       canvas.setPointerCapture(e.pointerId);
     };
-    canvas.onlostpointercapture=()=>{drag=null};
+    canvas.onlostpointercapture=()=>{drag=null;};
     canvas.onpointermove=e=>{
       if(!drag || e.pointerId!==drag.pointerId) return;
       move((e.clientX-drag.clientX)*.009,(e.clientY-drag.clientY)*.009);
@@ -206,39 +235,28 @@ export async function setup(dialog) {
     };
     el('in').onclick=()=>zoom(1.15);
     el('out').onclick=()=>zoom(1/1.15);
-    const hide=el('hide');
-    function setHidden(value) {
-      view.isolate=value;
-      hide.setAttribute('aria-pressed',String(value));
-      hide.textContent=value?'Show foot':'Hide foot';
-      render();
-    }
-    hide.onclick=()=>setHidden(!view.isolate);
-    el('reset').onclick=()=>{ Object.assign(view,initial); setHidden(false); };
+    el('reset').onclick=()=>{Object.assign(view,initial,{board});render();};
     canvas.onkeydown=e=>{
-      const actions = {ArrowLeft:()=>move(-.15,0),ArrowRight:()=>move(.15,0),
+      const actions={ArrowLeft:()=>move(-.15,0),ArrowRight:()=>move(.15,0),
         ArrowUp:()=>move(0,.1),ArrowDown:()=>move(0,-.1),'+':()=>zoom(1.15),'-':()=>zoom(1/1.15)};
       if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]();}
     };
-    new ResizeObserver(()=>{if(dialog.open){scene.resize();render();}}).observe(canvas);
+    new ResizeObserver(()=>{if(dialog.open && scene){scene.resize();render();}}).observe(canvas);
+    canvas.addEventListener('webglcontextlost',fallback,{once:true});
     loading.hidden=true;
   } catch(error) {
-    console.warn('3D view unavailable',error);
-    dialog.classList.add('foot-fallback');
-    const clip = document.createElement('a');
-    clip.href = 'assets/foot-preview.mp4';
-    clip.textContent = 'Watch the 3D preview';
-    loading.replaceChildren('WebGL is unavailable. ', clip, ' or use the interactive top view below.');
-    canvas.hidden=true;
+    console.warn('Using the interactive side view',error);
+    fallback();
   }
-  return {start() {
+  return {start(){
+    progress=reduced.matches ? 1 : .34;
     pause();
-    selectModel(false);
-    scene?.resize();
-    dialog.querySelector('details').open=false;
-    if (scene) el('reset').click();
-    progress = reduced.matches ? .78 : 0;
-    update();
-    if(!reduced.matches) animate(true);
+    note.open=false;
+    if(scene) {
+      Object.assign(scene.view,initial);
+      scene.resize();
+    }
+    choose(false);
+    if(!reduced.matches) animate();
   }};
 }
